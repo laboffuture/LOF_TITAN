@@ -202,9 +202,6 @@ export function Dashboard() {
                         New
                       </span>
                     )}
-                    <span className="text-[11px] text-muted font-medium">
-                      {p.duration || '45 Mins'}
-                    </span>
                     <span className="px-2 py-0.5 rounded-md bg-subtle border border-line text-[10px] font-semibold text-purple-600">
                       {p.difficulty || 'Intermediate'}
                     </span>
