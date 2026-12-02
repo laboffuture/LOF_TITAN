@@ -7090,7 +7090,7 @@ if __name__ == '__main__':
 # Default TITAN I2C = SDA GPIO7, SCL GPIO8
 # ============================================================
 
-from machine import Pin, I2C, SoftI2C
+from machine import Pin, SoftI2C
 import network
 import socket
 import time
@@ -7108,15 +7108,11 @@ except ImportError:
 
 # ============================================================
 # AS7341 DRIVER
-# ============================================================
-
-try:
-    from as7341 import AS7341
-except ImportError:
-    AS7341 = None
-
+# Built into this file below; no as7341.py is needed.
 
 # ============================================================
+
+
 # PIN SETTINGS
 # ============================================================
 
@@ -7217,7 +7213,8 @@ def create_i2c_bus(name, sda_pin, scl_pin):
         bus = SoftI2C(
             sda=Pin(sda_pin),
             scl=Pin(scl_pin),
-            freq=I2C_FREQ
+            freq=I2C_FREQ,
+            timeout=50000
         )
 
         # Small settling delay before scan.
@@ -7481,46 +7478,118 @@ else:
 
 
 # ============================================================
-# AS7341 SETUP
+# AS7341 SETUP AND RECONNECTION
 # ============================================================
+
+# Matches the original Arduino sketch: ATIME=100, ASTEP=999, 256x.
+AS_ATIME = 100
+AS_ASTEP = 999
+AS_GAIN_CODE = 9
+AS_INTEGRATION_MS = ((AS_ATIME + 1) * (AS_ASTEP + 1) * 278 + 99999) // 100000
+AS_LOW = bytes((48,1,0,0,0,66,0,0,80,0,0,0,32,4,0,48,1,80,0,6))
+AS_HIGH = bytes((0,0,0,64,2,0,16,3,80,16,3,0,0,0,36,0,0,80,0,6))
+RETRY_INTERVAL = 2500
+
+class SpectrumReadError(Exception):
+    pass
+
+class AS7341Onboard:
+    def __init__(self, bus):
+        self.bus = bus
+        who = self.read(0x92)[0]
+        if (who & 0xFC) != 0x24:
+            raise SpectrumReadError("WHO_AM_I 0x92 returned 0x{:02X}, expected ID bits 0x24".format(who))
+        self.write(0x80, 0x01)
+        time.sleep_ms(10)
+        self.write(0xA9, 0)
+        self.write(0x81, AS_ATIME)
+        self.write(0xCA, AS_ASTEP & 255)
+        self.write(0xCB, AS_ASTEP >> 8)
+        self.write(0xAA, AS_GAIN_CODE)
+        print("AS7341 online: hardware ID 0x{:02X}".format(who))
+
+    def write(self, reg, value):
+        self.bus.writeto_mem(AS7341_ADDR, reg, bytes((value,)))
+
+    def read(self, reg, count=1):
+        return self.bus.readfrom_mem(AS7341_ADDR, reg, count)
+
+    def wait_bit(self, reg, mask, want_set, limit_ms, name):
+        start = time.ticks_ms()
+        while True:
+            status = self.read(reg)[0]
+            if bool(status & mask) == want_set:
+                return
+            if time.ticks_diff(time.ticks_ms(), start) >= limit_ms:
+                raise SpectrumReadError("{} timed out; reg 0x{:02X} = 0x{:02X}".format(name, reg, status))
+            time.sleep_ms(4)
+
+    def bank(self, mux, name):
+        self.write(0x80, 0x01)
+        self.write(0xAF, 0x10)
+        for address, byte in enumerate(mux):
+            self.write(address, byte)
+        self.write(0x80, 0x11)
+        self.wait_bit(0x80, 0x10, False, 100, "SMUX " + name)
+        self.write(0x80, 0x03)
+        time.sleep_ms(AS_INTEGRATION_MS + 5)
+        self.wait_bit(0xA3, 0x40, True, 180, "Spectral conversion " + name)
+        # Starting at ASTATUS (0x94) latches all six 16-bit ADC values.
+        data = self.read(0x94, 13)
+        self.write(0x80, 0x01)
+        return [data[i] | (data[i + 1] << 8) for i in (1, 3, 5, 7, 9, 11)]
+
+    def spectrum(self):
+        try:
+            low = self.bank(AS_LOW, "F1-F4")
+        except OSError as exc:
+            raise SpectrumReadError("I2C read failed in F1-F4: {}".format(exc))
+        try:
+            high = self.bank(AS_HIGH, "F5-F8")
+        except OSError as exc:
+            raise SpectrumReadError("I2C read failed in F5-F8: {}".format(exc))
+        return low + high
 
 sensor = None
+sensor_error = ""
+sensor_retry_at = time.ticks_ms()
+recent_frames = []
+sensor_has_data = False
 
-if sensor_i2c is None:
-
-    print(
-        "AS7341 skipped: 0x39 not detected"
-    )
-
-elif AS7341 is None:
-
-    print(
-        "as7341.py not found"
-    )
-
-else:
+def ensure_sensor():
+    global sensor, sensor_i2c, sensor_i2c_name, sensor_error, sensor_retry_at
+    if sensor is not None:
+        return True
+    now = time.ticks_ms()
+    if time.ticks_diff(now, sensor_retry_at) < 0:
+        return False
+    sensor_retry_at = time.ticks_add(now, RETRY_INTERVAL)
 
     try:
-
-        sensor = AS7341(
-            sensor_i2c
-        )
-
-        print(
-            "AS7341 initialized on {}".format(
-                sensor_i2c_name
-            )
-        )
-
-    except Exception as e:
-
-        print(
-            "AS7341 init error:",
-            e
-        )
+        # Retry the last known bus without reinitialising the sharing OLED.
+        if sensor_i2c is None:
+            for item in i2c_buses:
+                try:
+                    if AS7341_ADDR in item["bus"].scan():
+                        sensor_i2c, sensor_i2c_name = item["bus"], item["name"]
+                        break
+                except OSError:
+                    continue
+        if sensor_i2c is None:
+            raise SpectrumReadError("0x39 not detected. Check AS7341 power, GND, SDA and SCL (default GPIO 7/8)")
+        sensor = AS7341Onboard(sensor_i2c)
+        sensor_error = ""
+        print("AS7341 bus:", sensor_i2c_name)
+        return True
+    except (OSError, SpectrumReadError) as exc:
+        sensor_error = str(exc)
+        print("AS7341 setup failed:", sensor_error)
+        return False
 
 
 # ============================================================
+
+
 # STAR MAPPING
 # ============================================================
 
@@ -7766,192 +7835,36 @@ def detect_color():
 
 
 # ============================================================
-# READ AS7341
-# ============================================================
-
-def read_sensor_once():
-
-    if sensor is None:
-
-        return None
-
-
-    try:
-
-        # Driver method 1
-        if hasattr(
-            sensor,
-            "read_all_channels"
-        ):
-
-            values = (
-                sensor.read_all_channels()
-            )
-
-
-        # Driver method 2
-        elif hasattr(
-            sensor,
-            "readAllChannels"
-        ):
-
-            values = (
-                sensor.readAllChannels()
-            )
-
-
-        # Driver method 3
-        elif hasattr(
-            sensor,
-            "all_channels"
-        ):
-
-            values = (
-                sensor.all_channels
-            )
-
-            if callable(
-                values
-            ):
-
-                values = values()
-
-
-        else:
-
-            print(
-                "Unknown AS7341 driver"
-            )
-
-            return None
-
-
-        values = list(
-            values
-        )
-
-
-        # ------------------------------------------------
-        # If driver returns 12 channels
-        # ------------------------------------------------
-
-        if len(values) >= 12:
-
-            return values[:12]
-
-
-        # ------------------------------------------------
-        # If driver returns 10:
-        # F1 F2 F3 F4 F5 F6 F7 F8 CLEAR NIR
-        # ------------------------------------------------
-
-        if len(values) == 10:
-
-            return [
-
-                values[0],
-                values[1],
-                values[2],
-                values[3],
-
-                values[8],
-                values[9],
-
-                values[4],
-                values[5],
-                values[6],
-                values[7],
-
-                values[8],
-                values[9]
-            ]
-
-
-        # ------------------------------------------------
-        # If driver returns only F1-F8
-        # ------------------------------------------------
-
-        if len(values) == 8:
-
-            return [
-
-                values[0],
-                values[1],
-                values[2],
-                values[3],
-
-                0,
-                0,
-
-                values[4],
-                values[5],
-                values[6],
-                values[7],
-
-                0,
-                0
-            ]
-
-
-    except Exception as e:
-
-        print(
-            "AS7341 read error:",
-            e
-        )
-
-
-    return None
-
-
-# ============================================================
-# AVERAGE SENSOR
+# READ AS7341 AND SMOOTH VALID READINGS
 # ============================================================
 
 def read_spectrum_averaged():
-
-    sums = [0] * 12
-
-
-    for sample in range(
-        NUM_SAMPLES
-    ):
-
-        values = (
-            read_sensor_once()
-        )
-
-
-        if values is None:
-
-            return False
-
-
-        for i in range(12):
-
-            sums[i] += int(
-                values[i]
-            )
-
-
-        time.sleep_ms(
-            5
-        )
-
-
+    global sensor, sensor_error, sensor_retry_at
+    if not ensure_sensor():
+        recent_frames[:] = []
+        return False
+    try:
+        values = sensor.spectrum()
+    except (OSError, SpectrumReadError) as exc:
+        sensor_error = str(exc)
+        sensor = None
+        recent_frames[:] = []
+        sensor_retry_at = time.ticks_add(time.ticks_ms(), RETRY_INTERVAL)
+        print("AS7341 read failed:", sensor_error)
+        return False
+    # Take one full frame per update so the web server is not held for
+    # five full conversions at once. Do not add failed reads as zeros.
+    recent_frames.append(values)
+    if len(recent_frames) > NUM_SAMPLES:
+        recent_frames.pop(0)
     for i in range(12):
-
-        raw_ch[i] = (
-            sums[i]
-            //
-            NUM_SAMPLES
-        )
-
-
+        raw_ch[i] = sum(frame[i] for frame in recent_frames) // len(recent_frames)
     return True
 
 
 # ============================================================
+
+
 # MAP F1-F8
 # ============================================================
 
@@ -8140,45 +8053,13 @@ def draw_oled():
 # ============================================================
 
 def print_serial():
-
-    print(
-        "====== STAR SPECTRUM DATA ======"
-    )
-
-
-    for i in range(8):
-
-        print(
-
-            "F{}: {}".format(
-
-                i + 1,
-
-                vis[i]
-
-            )
-
-        )
-
-
-    print(
-        "Detected Color:",
-        latest_color
-    )
-
-
-    print(
-        "Mapped Star:",
-        latest_star
-    )
-
-
-    print(
-        "================================"
-    )
-
-
-    print()
+    if not sensor_has_data:
+        return
+    lines = ["====== STAR SPECTRUM DATA ======"]
+    lines.extend("F{}: {}".format(i + 1, vis[i]) for i in range(8))
+    lines.extend(("Detected Color: " + latest_color, "Mapped Star: " + latest_star,
+                  "================================"))
+    print("\\n".join(lines))
 
 
 # ============================================================
@@ -8186,54 +8067,32 @@ def print_serial():
 # ============================================================
 
 def update_sensor():
-
-    global latest_color
-
-    global latest_star
-
-
-    if read_spectrum_averaged():
-
-
+    global latest_color, latest_star, sensor_has_data
+    sensor_has_data = read_spectrum_averaged()
+    if sensor_has_data:
         map_visible_channels()
-
-
-        latest_color = (
-            detect_color()
-        )
-
-
-        latest_star = (
-            get_star_name(
-                latest_color
-            )
-        )
-
-
+        if any(vis):
+            latest_color = detect_color()
+            latest_star = get_star_name(latest_color)
+        else:
+            latest_color = "NO LIGHT"
+            latest_star = "Unknown"
     else:
-
-
-        for i in range(8):
-
-            vis[i] = 0
-
-
-        latest_color = (
-            "SENSOR ERROR"
-        )
-
-
-        latest_star = (
-            "Unknown"
-        )
-
-
-    draw_oled()
-
+        # The UI graph keeps its existing numeric shape, but Serial doesn't
+        # present placeholder zeros as actual readings.
+        vis[:] = [0] * 8
+        latest_color = "SENSOR ERROR"
+        latest_star = "Sensor err"
+    try:
+        draw_oled()
+    except OSError as exc:
+        print("OLED update skipped:", exc)
     print_serial()
 
 
 # ============================================================
+
+
 # HTML PAGE
 # ============================================================
 
@@ -8809,6 +8668,8 @@ def handle_request(
 
             "color":
             latest_color,
+
+            "sensor_ok": sensor_has_data,
 
             "spectrum":
             vis
