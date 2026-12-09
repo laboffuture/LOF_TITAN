@@ -113,8 +113,28 @@ function App() {
               centres between the status block and the action buttons. */}
           <div className="relative flex items-center justify-center w-full xl:w-auto gap-2 sm:gap-4">
             <Link to={EMBED_HOME || '/'} className="flex items-center gap-2 md:gap-4">
-              {/* Guide: the full-colour logo sits on white; in dark it gets a white plate. */}
-              <img src={asset('logo.webp')} alt="Lab of Future" className="h-8 md:h-9 w-auto object-contain dark:bg-white dark:rounded-[10px] dark:px-2.5 dark:py-1.5 dark:box-content" />
+              {/* Two wordmark files, one per theme: lab_of_future_logo.webp is
+                  the navy-on-transparent mark for light surfaces, logo.webp the
+                  white one for dark. Both sit in the markup and CSS shows one,
+                  keyed off the same [data-theme] attribute ThemeToggle sets
+                  (tailwind.config.js binds `dark:` to it). Done this way the
+                  swap is instant on toggle, needs no theme state in App, and
+                  cannot flash the wrong mark on first paint - index.html sets
+                  data-theme ahead of the stylesheet.
+
+                  The old `dark:bg-white` plate is deliberately gone: it was
+                  there to make the white wordmark legible on a dark nav, and
+                  would now sit behind the white mark and hide it. */}
+              <img
+                src={asset('lab_of_future_logo.webp')}
+                alt="Lab of Future"
+                className="h-8 md:h-9 w-auto object-contain dark:hidden"
+              />
+              <img
+                src={asset('logo.webp')}
+                alt="Lab of Future"
+                className="hidden h-8 md:h-9 w-auto object-contain dark:block"
+              />
               <h1 className="text-lg sm:text-xl font-heading font-[750] tracking-[-0.02em] text-heading truncate">
                 LOF TITAN
               </h1>
