@@ -561,7 +561,7 @@ if __name__ == '__main__':
           <div className="flex-1 flex flex-col relative overflow-hidden bg-subtle">
             
             {/* Quick Prompt Templates / Chips Bar */}
-            <div className="p-3 border-b border-slate-200 bg-white/95 overflow-x-auto scrollbar-none flex gap-2 shrink-0 shadow-xs z-10">
+            <div className="p-2 sm:p-3 border-b border-slate-200 bg-white/95 overflow-x-auto scrollbar-none flex gap-2 shrink-0 shadow-xs z-10">
               {PROMPT_SUGGESTIONS.map((item, idx) => (
                 <button
                   key={idx}
@@ -576,13 +576,13 @@ if __name__ == '__main__':
             </div>
 
             {/* Messages Scroll Area */}
-            <div className="flex-1 overflow-y-auto p-5 space-y-4 font-sans text-xs sm:text-sm leading-relaxed scrollbar-thin scrollbar-thumb-slate-300 z-10 w-full">
+            <div className="flex-1 overflow-y-auto space-y-4 font-sans text-xs sm:text-sm leading-relaxed scrollbar-thin scrollbar-thumb-slate-300 z-10 w-full p-3 sm:p-5">
               {messages.map((msg, i) => {
                 const isUser = msg.role === 'user';
                 const codeSnippet = extractPythonCode(msg.text);
 
                 return (
-                  <div key={i} className={`flex gap-3 ${isUser ? 'justify-end' : 'justify-start'}`}>
+                  <div key={i} className={`flex gap-2 sm:gap-3 ${isUser ? 'justify-end' : 'justify-start'}`}>
                     
                     {!isUser && (
                       <div className="w-8 h-8 rounded-full overflow-hidden shrink-0 mt-1 shadow-xs border border-slate-200 bg-white">
@@ -599,7 +599,7 @@ if __name__ == '__main__':
                       </div>
                     )}
 
-                    <div className={`max-w-[88%] rounded-2xl p-4 overflow-hidden break-words ${
+                    <div className={`max-w-[85%] sm:max-w-[88%] rounded-2xl p-3 sm:p-4 overflow-hidden break-words ${
                       isUser 
                         ? 'bg-navy text-white rounded-tr-none shadow-lof-sm' 
                         : 'bg-white border border-slate-200/80 text-slate-800 rounded-tl-none shadow-xs'
@@ -654,7 +654,7 @@ if __name__ == '__main__':
             </div>
 
             {/* Chat Input Bar */}
-            <div className="p-3 border-t border-slate-200 bg-white z-10">
+            <div className="p-2.5 sm:p-3 border-t border-slate-200 bg-white z-10">
               <form 
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -667,7 +667,7 @@ if __name__ == '__main__':
                   value={inputPrompt}
                   onChange={(e) => setInputPrompt(e.target.value)}
                   placeholder="Ask AI…"
-                  className="flex-1 bg-slate-50 text-slate-800 placeholder-slate-400 text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand/30 transition-all font-sans"
+                  className="flex-1 bg-slate-50 text-slate-800 placeholder-slate-400 text-base sm:text-sm px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand/30 transition-all font-sans"
                 />
                 <button
                   type="submit"
@@ -681,7 +681,7 @@ if __name__ == '__main__':
             </div>
 
             {/* Bottom Footer Section: LAB OF FUTURE Logo & Corner Lunar Landscape Artwork */}
-            <div className="shrink-0 flex flex-col items-center bg-white border-t border-slate-100 select-none overflow-hidden relative h-16">
+            <div className="shrink-0 hidden sm:flex flex-col items-center bg-white border-t border-slate-100 select-none overflow-hidden relative h-16">
               <div className="w-full px-4 pt-1 z-10 flex items-center justify-center">
                 {/* Two wordmark files, one per theme, the same pair the nav uses:
                     the navy mark on light surfaces, the white one on dark. This
@@ -714,7 +714,7 @@ if __name__ == '__main__':
 
             {/* Integrated Serial Monitor Bottom Panel */}
             {showSerialMonitor && (
-              <div className="serial-panel h-56 bg-[#0A1120] border-t border-slate-700/80 flex flex-col z-30 shadow-[0_-5px_25px_rgba(0,0,0,0.3)] animate-fade-in shrink-0">
+              <div className="serial-panel h-40 sm:h-56 bg-[#0A1120] border-t border-slate-700/80 flex flex-col z-30 shadow-[0_-5px_25px_rgba(0,0,0,0.3)] animate-fade-in shrink-0">
                 
                 {/* Serial Header */}
                 <div className="px-4 py-2 bg-[#111A2D] border-b border-slate-800 flex items-center justify-between">
@@ -790,7 +790,7 @@ if __name__ == '__main__':
 
           {/* Right Slide-over Python Code Drawer (Toggleable hide/view like Block Code) */}
           {showPythonDrawer && (
-            <div className="absolute inset-0 w-full sm:static sm:w-[460px] bg-[#111A2D] text-slate-200 border-l border-slate-800 flex flex-col z-30 sm:z-20 animate-fade-in shadow-2xl shrink-0">
+            <div className="absolute inset-0 w-full lg:static lg:w-[460px] bg-[#111A2D] text-slate-200 border-l border-slate-800 flex flex-col z-30 lg:z-20 animate-fade-in shadow-2xl shrink-0">
               
               {/* Drawer Header */}
               <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between bg-slate-900/90">
