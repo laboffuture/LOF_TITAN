@@ -135,7 +135,14 @@ function App() {
                 alt="Lab of Future"
                 className="hidden h-8 md:h-9 w-auto object-contain dark:block"
               />
-              <h1 className="text-xl sm:text-2xl font-heading font-[800] tracking-[-0.02em] text-heading truncate">
+              {/* Light: the wordmark's own navy, so the text matches the logo
+                  beside it - --c-navy is 29 64 135 (#1D4087) against the logo's
+                  sampled #1B408C, the same blue to the eye. Dark: back to
+                  --c-heading, which is near-white there; --c-navy has no dark
+                  value, so without this override the title would stay dark navy
+                  on a dark nav. Switches with the theme on the same [data-theme]
+                  attribute as the logo above. */}
+              <h1 className="text-xl sm:text-2xl font-heading font-[800] tracking-[-0.02em] text-navy dark:text-heading truncate">
                 LOF ORIX
               </h1>
             </Link>
