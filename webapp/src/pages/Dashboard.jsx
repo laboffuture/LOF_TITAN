@@ -190,17 +190,11 @@ export function Dashboard() {
 
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between text-xs text-ink-2">
-                    {/* No star score anywhere any more - only five kits ever had
-                        a real rating, so the rest were carrying an invented one.
-                        The "New" badge stays for kits with no reviews yet; it is
-                        a freshness marker, not a score. ml-auto on the difficulty
-                        pill keeps it hard right whether or not the badge renders
-                        beside it. */}
-                    {!p.rating && (
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-600">
-                        New
-                      </span>
-                    )}
+                    {/* Difficulty is all this row carries now - the star score
+                        and the "New" badge have both been removed, so nothing
+                        here reads p.rating any more. ml-auto does the work that
+                        justify-between cannot with a single child: without it
+                        the pill would sit at the left edge. */}
                     <span className="ml-auto px-2 py-0.5 rounded-md bg-subtle border border-line text-[10px] font-semibold text-purple-600">
                       {p.difficulty || 'Intermediate'}
                     </span>
