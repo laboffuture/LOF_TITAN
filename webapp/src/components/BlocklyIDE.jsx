@@ -809,7 +809,7 @@ export function BlocklyIDE({ isOpen, onClose, device, onUploadCode }) {
         <div className="flex-1 flex overflow-hidden relative">
           
           {/* Left Custom Sidebar (Clean White Theme) */}
-          <div className="w-[64px] sm:w-[230px] shrink-0 bg-white border-r border-line flex flex-col justify-between relative overflow-hidden select-none z-10">
+          <div className="w-[64px] sm:w-[248px] shrink-0 bg-white border-r border-line flex flex-col justify-between relative overflow-hidden select-none z-10">
             
             {/* Category List */}
             <div className="flex-1 overflow-y-auto px-1.5 sm:px-3 py-3 space-y-1.5 scrollbar-thin scrollbar-thumb-slate-200">
@@ -825,7 +825,7 @@ export function BlocklyIDE({ isOpen, onClose, device, onUploadCode }) {
                     key={cat.name}
                     onClick={() => handleCategoryClick(cat)}
                     title={cat.name}
-                    className={`category-pill w-full flex items-center justify-center sm:justify-between px-2 sm:px-3 py-2 rounded-xl text-xs font-semibold border transition-all text-left ${
+                    className={`category-pill w-full flex items-center justify-center sm:justify-between px-2 sm:px-3 py-2.5 rounded-xl text-sm font-semibold border transition-all text-left ${
                       isActive 
                         ? 'bg-slate-50 shadow-[0_2px_8px_rgba(148,163,184,0.2)] border-slate-200' 
                         : 'bg-transparent border-transparent hover:bg-slate-50/70 hover:border-slate-200/60'
@@ -833,16 +833,16 @@ export function BlocklyIDE({ isOpen, onClose, device, onUploadCode }) {
                   >
                     <div className="flex items-center gap-3">
                       <div 
-                        className="w-5 h-5 rounded-lg flex items-center justify-center"
+                        className="w-6 h-6 rounded-lg flex items-center justify-center"
                         style={{ color: cat.color }}
                       >
-                        <IconComponent size={16} strokeWidth={2.2} />
+                        <IconComponent size={18} strokeWidth={2.2} />
                       </div>
                       {/* Below sm the sidebar is a 64px icon rail; the label would
                           not fit, so the icon carries the meaning and title=
                           provides the name on hover/long-press. */}
                       <span
-                        className={`hidden sm:inline ${isBrand ? 'text-muted' : ''}`}
+                        className={`hidden sm:inline whitespace-nowrap ${isBrand ? 'text-muted' : ''}`}
                         /* muted is a semantic grey with its own value in
                            each theme, so one class covers both - no dark:
                            variant needed. The brand label carries no
@@ -856,7 +856,7 @@ export function BlocklyIDE({ isOpen, onClose, device, onUploadCode }) {
                     </div>
 
                     {cat.hasChevron && (
-                      <ChevronRight size={12} className="hidden sm:block text-slate-400" />
+                      <ChevronRight size={14} className="hidden sm:block text-slate-400" />
                     )}
                   </button>
                 );
