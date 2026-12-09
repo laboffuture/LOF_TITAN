@@ -190,19 +190,18 @@ export function Dashboard() {
 
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between text-xs text-ink-2">
-                    {/* A kit with no rating is new, not a 4.9. Printing a
-                        default score would be inventing customer feedback. */}
-                    {p.rating ? (
-                      <div className="flex items-center gap-1 text-amber-600 font-bold">
-                        <span>&#9733;</span>
-                        <span>{p.rating}</span>
-                      </div>
-                    ) : (
+                    {/* No star score anywhere any more - only five kits ever had
+                        a real rating, so the rest were carrying an invented one.
+                        The "New" badge stays for kits with no reviews yet; it is
+                        a freshness marker, not a score. ml-auto on the difficulty
+                        pill keeps it hard right whether or not the badge renders
+                        beside it. */}
+                    {!p.rating && (
                       <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-600">
                         New
                       </span>
                     )}
-                    <span className="px-2 py-0.5 rounded-md bg-subtle border border-line text-[10px] font-semibold text-purple-600">
+                    <span className="ml-auto px-2 py-0.5 rounded-md bg-subtle border border-line text-[10px] font-semibold text-purple-600">
                       {p.difficulty || 'Intermediate'}
                     </span>
                   </div>
