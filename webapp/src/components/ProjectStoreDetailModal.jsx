@@ -952,13 +952,17 @@ while True:
             <div className="relative h-full w-full bg-canvas text-slate-800 flex flex-col overflow-hidden">
               
               {/* Top Modal Header (Lunar White Theme).
-                  Stacked and centred: the title and the toggle each get their
-                  own centred row, so neither drifts as the title length
-                  changes. The close button is lifted out of the flow and pinned
-                  top-right, and the title's px-12 reserves room so a long title
-                  truncates instead of running underneath it. Height is py-3
-                  rather than a fixed h-16, since this is now two rows. */}
-              <div className="relative px-6 py-3 bg-white/95 backdrop-blur-md border-b border-slate-200 flex flex-col items-center gap-2.5 shrink-0">
+                  From sm the title sits left and the tab toggle right. Below
+                  that the two stack and centre as before, because on a phone
+                  one row would leave the title about 90px once the toggle and
+                  the close button have taken their share.
+                  The close button stays out of the flow, pinned top-right, so
+                  each side reserves room for it: px-12 on the title while it
+                  is centred, and sm:mr-10 on the toggle once it moves right -
+                  the button reaches 48px in from the edge and the row only
+                  pads 24px, so without that it would sit underneath. Height
+                  is py-3 rather than a fixed h-16. */}
+              <div className="relative px-6 py-3 bg-white/95 backdrop-blur-md border-b border-slate-200 flex flex-col items-center gap-2.5 sm:flex-row sm:justify-between sm:gap-3 shrink-0">
                 <button
                   onClick={() => setActiveExperimentModal(null)}
                   className="absolute right-3 top-3 p-2 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition-colors cursor-pointer"
@@ -967,13 +971,13 @@ while True:
                   <X size={20} />
                 </button>
 
-                <h3 className="max-w-full truncate px-12 text-center font-heading font-extrabold text-base sm:text-lg text-slate-900">
+                <h3 className="w-full sm:w-auto sm:flex-1 min-w-0 truncate px-12 sm:px-0 text-center sm:text-left font-heading font-extrabold text-base sm:text-lg text-slate-900">
                   {activeExperimentModal.experiment?.title ||
                     `${activeExperimentModal.shortName || activeExperimentModal.name} Lab`}
                 </h3>
                 
                 {/* Visual Blocks vs Code Toggle Pills */}
-                <div className="flex items-center p-1 bg-slate-100 rounded-full border border-slate-200 text-xs font-bold">
+                <div className="flex items-center p-1 bg-slate-100 rounded-full border border-slate-200 text-xs font-bold shrink-0 sm:mr-10">
                   <button
                     onClick={() => setExperimentTab('blocks')}
                     className={`px-3.5 py-1.5 rounded-full transition-all flex items-center gap-1.5 cursor-pointer ${
