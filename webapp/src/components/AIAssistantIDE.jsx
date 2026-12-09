@@ -576,7 +576,7 @@ if __name__ == '__main__':
             </div>
 
             {/* Messages Scroll Area */}
-            <div className="flex-1 overflow-y-auto p-5 space-y-4 font-sans text-xs sm:text-sm leading-relaxed scrollbar-thin scrollbar-thumb-slate-300 z-10 max-w-4xl mx-auto w-full">
+            <div className="flex-1 overflow-y-auto p-5 space-y-4 font-sans text-xs sm:text-sm leading-relaxed scrollbar-thin scrollbar-thumb-slate-300 z-10 w-full">
               {messages.map((msg, i) => {
                 const isUser = msg.role === 'user';
                 const codeSnippet = extractPythonCode(msg.text);
@@ -660,7 +660,7 @@ if __name__ == '__main__':
                   e.preventDefault();
                   handleSendMessage();
                 }}
-                className="max-w-4xl mx-auto flex items-center gap-2"
+                className="w-full flex items-center gap-2"
               >
                 <input
                   type="text"
