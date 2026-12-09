@@ -634,28 +634,14 @@ export function BlocklyIDE({ isOpen, onClose, device, onUploadCode }) {
         {/* Top Header Bar - Intelligent Responsive Layout */}
         <div className="flex flex-col xl:flex-row items-center justify-between border-b border-line/80 bg-white/90 backdrop-blur-md shrink-0 z-20">
           
-          {/* Top Row on Mobile (Logo & Close Button), Left Side on Desktop */}
-          <div className="flex items-center justify-between w-full xl:w-auto h-14 sm:h-16 px-3 sm:px-5">
-            {/* Top Left: Glowing Moon Sphere Icon & LOF TITAN Logo */}
-            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-              <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden shadow-[0_0_15px_rgba(186,230,253,0.8)] border border-sky-200">
-                <img 
-                  src={cld('lof-titan/lof-silver', 192)}
-                  alt="LOF TITAN Lunar" 
-                  decoding="async"
-                  className="w-full h-full object-cover"
-                  onError={(e) => {
-                    e.target.src = asset('logo.webp');
-                  }}
-                />
-              </div>
-              <div className="flex items-center gap-1.5">
-                <span className="font-heading font-extrabold text-lg tracking-wider text-slate-700">
-                  LOF TITAN
-                </span>
-              </div>
-            </div>
-
+          {/* Mobile/tablet close row. The lunar avatar and the LOF TITAN
+              wordmark that used to sit at its left are gone, so this row now
+              carries only the close button. justify-end keeps that button on
+              the right - justify-between would push a lone child to the left -
+              and xl:hidden drops the row on desktop, where it would otherwise
+              be an empty 56-64px band. Desktop keeps its own close button in
+              the toolbar below. */}
+          <div className="flex items-center justify-end w-full xl:hidden h-14 sm:h-16 px-3 sm:px-5">
             {/* Close Button (Visible only on Mobile/Tablet in top row) */}
             <button 
               onClick={onClose} 
