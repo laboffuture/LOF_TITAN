@@ -360,12 +360,8 @@ export function ProjectStoreDetailModal({
                   ))}
                 </div>
 
-                {/* Ratings & Difficulty metadata at the bottom of the hero. */}
+                {/* Difficulty metadata at the bottom of the hero. */}
                 <div className="flex items-center gap-3.5 text-xs sm:text-sm font-semibold text-slate-500 flex-wrap pt-1">
-                  <div className="flex items-center gap-1.5 text-amber-600 bg-amber-50 px-4 py-2 rounded-full border border-amber-200 font-bold shadow-2xs">
-                    <span>{project.rating || 4.9}</span>
-                    <span className="text-slate-400 font-normal">({project.reviews || 128} Reviews)</span>
-                  </div>
                   <div className="flex items-center gap-1.5 bg-slate-100 px-4 py-2 rounded-full border border-slate-200 text-slate-700 font-bold shadow-2xs">
                     <span>{project.difficulty || 'Intermediate'}</span>
                   </div>
