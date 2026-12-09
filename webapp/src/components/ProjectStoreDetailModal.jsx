@@ -1003,15 +1003,14 @@ while True:
                 </div>
               </div>
 
-              {/* Scrollable body. The scroll container itself is full width, so
-                  the scrollbar sits at the screen edge instead of floating in
-                  the middle of the page - which is what a max-w on this element
-                  caused. The content column is centred by padding rather than a
-                  wrapper: px collapses to 1rem on a phone and otherwise splits
-                  the leftover space either side of a 72rem (max-w-6xl) column.
-                  min-h-0 lets this flex child shrink so it scrolls instead of
-                  pushing the header off-screen. */}
-              <div className="flex-1 min-h-0 w-full overflow-y-auto py-6 px-[max(1rem,calc((100%-72rem)/2))] space-y-6 scrollbar-thin scrollbar-thumb-slate-200">
+              {/* Scrollable body, full width. It used to centre its content in
+                  a 72rem column via px-[max(1rem,calc((100%-72rem)/2))], which
+                  on a 1900px screen meant about 380px of padding either side -
+                  the lab workspace had roughly half the width available to it.
+                  Now it is a plain gutter, so the blocks canvas and the guide
+                  span the screen. min-h-0 lets this flex child shrink so it
+                  scrolls instead of pushing the header off-screen. */}
+              <div className="flex-1 min-h-0 w-full overflow-y-auto py-6 px-4 sm:px-6 space-y-6 scrollbar-thin scrollbar-thumb-slate-200">
 
                 {/* Protocol & Guide Card (Lunar White Theme) */}
                 {/* p-4.5 and shadow-2xs were silently doing nothing: 4.5 is not in
@@ -1103,11 +1102,12 @@ while True:
 
               </div>
 
-              {/* Bottom Actions Footer (Lunar White Theme). The bar spans the
-                  screen, but its buttons use the same centred 72rem column as
-                  the body - otherwise they sit against the screen edges while
-                  the content is centred, which is what made this look unaligned. */}
-              <div className="py-4 px-[max(1rem,calc((100%-72rem)/2))] bg-slate-50/90 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
+              {/* Bottom Actions Footer (Lunar White Theme). Its gutter has to
+                  match the body's: the two were both centred on a 72rem column
+                  before, and now both are full width. Left as it was, the
+                  buttons would have stayed boxed into the middle while the
+                  content above them ran to the edges. */}
+              <div className="py-4 px-4 sm:px-6 bg-slate-50/90 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => {
