@@ -842,14 +842,13 @@ export function BlocklyIDE({ isOpen, onClose, device, onUploadCode }) {
                           not fit, so the icon carries the meaning and title=
                           provides the name on hover/long-press. */}
                       <span
-                        className={`hidden sm:inline ${
-                          isBrand ? 'text-black dark:text-white' : ''
-                        }`}
-                        /* The brand label gets no inline colour: an inline
-                           style outranks a dark: variant, so it could never
-                           switch. black and white are literal in this
-                           theme, not theme-following, which is what is
-                           wanted. The other categories are unchanged. */
+                        className={`hidden sm:inline ${isBrand ? 'text-muted' : ''}`}
+                        /* muted is a semantic grey with its own value in
+                           each theme, so one class covers both - no dark:
+                           variant needed. The brand label carries no
+                           inline colour because an inline style would
+                           outrank the class and pin it to one tone. The
+                           other categories are unchanged. */
                         style={isBrand ? undefined : { color: cat.color }}
                       >
                         {cat.name}
