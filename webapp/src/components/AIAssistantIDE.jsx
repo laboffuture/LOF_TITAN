@@ -398,28 +398,14 @@ if __name__ == '__main__':
         {/* Top Header Bar - Intelligent Responsive Layout */}
         <div className="flex flex-col xl:flex-row items-center justify-between border-b border-slate-200/80 bg-white/95 backdrop-blur-md shrink-0 z-20">
           
-          {/* Top Row on Mobile (Logo & Close Button), Left Side on Desktop */}
+          {/* Top Row on Mobile (Title & Close Button), Left Side on Desktop */}
           <div className="flex items-center justify-between w-full xl:w-auto h-14 sm:h-16 px-3 sm:px-5">
-            {/* Top Left: Logo & ORIX AI Brand */}
-            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-              {/* object-cover here, unlike the Serial Monitor badge: this source
-                  is a wide 2752x1536 JPEG with the mark centred and no alpha, so
-                  the centre-square crop keeps all of it and fills the circle. */}
-              <div className="relative w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-full overflow-hidden shadow-xs border border-slate-200 bg-white">
-                <img
-                  src={cld('lof-titan/lof-gold', 192)}
-                  alt="LOF ORIX"
-                  decoding="async"
-                  className="w-full h-full object-cover"
-                  onError={(e) => { e.target.src = asset('logo.webp'); }}
-                />
-              </div>
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                <span className="font-heading font-extrabold text-lg tracking-wider text-slate-700">
-                  LOF ORIX
-                </span>
-              </div>
-            </div>
+            {/* Top Left: title. Same two tokens as the nav, Block Code and
+                Serial Monitor - the logo navy on light, near-white on dark -
+                so all of them move together if the palette changes. */}
+            <h2 className="font-heading font-black text-lg sm:text-xl tracking-wider text-navy dark:text-heading whitespace-nowrap shrink-0">
+              AI Assistant
+            </h2>
 
             {/* Close Button (Visible only on Mobile/Tablet in top row) */}
             <button 
@@ -600,9 +586,9 @@ if __name__ == '__main__':
                     
                     {!isUser && (
                       <div className="w-8 h-8 rounded-full overflow-hidden shrink-0 mt-1 shadow-xs border border-slate-200 bg-white">
-                        {/* Same cld() URL as the header badge, so the browser
-                            serves every avatar in the thread from cache instead
-                            of refetching a second derivative per message. */}
+                        {/* One cld() URL for every avatar in the thread, so the
+                            browser serves them all from cache instead of fetching
+                            a derivative per message. */}
                         <img
                           src={cld('lof-titan/lof-gold', 192)}
                           alt="LOF ORIX AI"
