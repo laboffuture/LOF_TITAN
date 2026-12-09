@@ -1010,14 +1010,44 @@ while True:
               <div className="flex-1 min-h-0 w-full overflow-y-auto py-6 px-[max(1rem,calc((100%-72rem)/2))] space-y-6 scrollbar-thin scrollbar-thumb-slate-200">
 
                 {/* Protocol & Guide Card (Lunar White Theme) */}
-                <div className="p-4.5 rounded-2xl bg-gradient-to-r from-indigo-50/80 to-blue-50/80 border border-indigo-100/90 space-y-1.5 shadow-2xs">
+                {/* p-4.5 and shadow-2xs were silently doing nothing: 4.5 is not in
+                    Tailwind 3 spacing scale and shadow-2xs is a v4 name, so this
+                    card had been rendering with no padding at all. */}
+                <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-indigo-50/80 to-blue-50/80 border border-indigo-100/90 space-y-2 shadow-sm">
                   <span className="text-xs font-extrabold uppercase text-indigo-800 tracking-wider flex items-center gap-1.5">
                     Experiment Guide & Observation:
                   </span>
-                  <p className="text-xs sm:text-sm text-slate-700 whitespace-pre-line leading-relaxed font-normal">
-                    {activeExperimentModal.experiment?.instruction ||
-                      `Build a program for the ${activeExperimentModal.shortName || activeExperimentModal.name} using the blocks, then upload it to your ORIX and watch the Serial Monitor. Drag blocks from the toolbox on the left - the Python tab shows exactly what will run.`}
-                  </p>
+                  {/* The instruction is one string with newlines. In a single <p>
+                      with whitespace-pre-line a wrapped step restarted at the left
+                      margin, under its own number rather than under the text, which
+                      is what read as misaligned. Each step is a row now with the
+                      marker in a shrink-0 column, so continuations hang correctly. */}
+                  <div className="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal space-y-1.5">
+                    {(activeExperimentModal.experiment?.instruction ||
+                      `Build a program for the ${activeExperimentModal.shortName || activeExperimentModal.name} using the blocks, then upload it to your ORIX and watch the Serial Monitor. Drag blocks from the toolbox on the left - the Python tab shows exactly what will run.`)
+                      .split('\n')
+                      .map((line) => line.trim())
+                      .filter(Boolean)
+                      .map((line, i) => {
+                        // A leading "1." or "2)" becomes its own column.
+                        const cut = line.indexOf(' ');
+                        const head = cut > 0 ? line.slice(0, cut) : '';
+                        const numbered =
+                          head.length > 1 &&
+                          head.length <= 4 &&
+                          (head.endsWith('.') || head.endsWith(')')) &&
+                          [...head.slice(0, -1)].every((c) => c >= '0' && c <= '9');
+                        if (!numbered) return <p key={i}>{line}</p>;
+                        return (
+                          <p key={i} className="flex gap-2">
+                            <span className="shrink-0 font-semibold text-indigo-700 tabular-nums">
+                              {head}
+                            </span>
+                            <span className="min-w-0">{line.slice(cut + 1)}</span>
+                          </p>
+                        );
+                      })}
+                  </div>
                 </div>
 
                 {/* TAB 1: VISUAL BLOCKS - a live Blockly workspace, not a
