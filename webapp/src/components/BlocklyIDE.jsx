@@ -816,6 +816,10 @@ export function BlocklyIDE({ isOpen, onClose, device, onUploadCode }) {
               {categories.map((cat) => {
                 const IconComponent = cat.icon;
                 const isActive = selectedCategory === cat.name;
+                // Only the brand label follows the theme. Every other
+                // category keeps its own colour, which reads the same in
+                // both themes.
+                const isBrand = cat.name === 'LOF ORIX';
                 return (
                   <button
                     key={cat.name}
@@ -838,12 +842,15 @@ export function BlocklyIDE({ isOpen, onClose, device, onUploadCode }) {
                           not fit, so the icon carries the meaning and title=
                           provides the name on hover/long-press. */}
                       <span
-                        className="hidden sm:inline"
-                        style={{
-                          color: cat.name === 'LOF ORIX'
-                            ? '#334155'
-                            : cat.color
-                        }}
+                        className={`hidden sm:inline ${
+                          isBrand ? 'text-black dark:text-white' : ''
+                        }`}
+                        /* The brand label gets no inline colour: an inline
+                           style outranks a dark: variant, so it could never
+                           switch. black and white are literal in this
+                           theme, not theme-following, which is what is
+                           wanted. The other categories are unchanged. */
+                        style={isBrand ? undefined : { color: cat.color }}
                       >
                         {cat.name}
                       </span>
