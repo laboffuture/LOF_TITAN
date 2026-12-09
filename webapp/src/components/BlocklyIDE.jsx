@@ -632,7 +632,7 @@ export function BlocklyIDE({ isOpen, onClose, device, onUploadCode }) {
       <div className="relative w-full h-full flex flex-col bg-canvas overflow-hidden">
         
         {/* Top Header Bar - Intelligent Responsive Layout */}
-        <div className="flex flex-col xl:flex-row items-center justify-between border-b border-line/80 bg-white/90 backdrop-blur-md shrink-0 z-20">
+        <div className="flex flex-col xl:flex-row items-center xl:justify-end border-b border-line/80 bg-white/90 backdrop-blur-md shrink-0 z-20">
           
           {/* Mobile/tablet close row. The lunar avatar and the LOF TITAN
               wordmark that used to sit at its left are gone, so this row now
@@ -641,7 +641,7 @@ export function BlocklyIDE({ isOpen, onClose, device, onUploadCode }) {
               and xl:hidden drops the row on desktop, where it would otherwise
               be an empty 56-64px band. Desktop keeps its own close button in
               the toolbar below. */}
-          <div className="flex items-center justify-end w-full xl:hidden h-14 sm:h-16 px-3 sm:px-5">
+          <div className="flex items-center justify-end w-full xl:hidden h-12 px-3 sm:px-5">
             {/* Close Button (Visible only on Mobile/Tablet in top row) */}
             <button 
               onClick={onClose} 
@@ -652,8 +652,13 @@ export function BlocklyIDE({ isOpen, onClose, device, onUploadCode }) {
             </button>
           </div>
 
-          {/* Action Toolbar (Scrollable horizontally on mobile, flex row on desktop) */}
-          <div className="flex items-center gap-2 sm:gap-3 w-full xl:w-auto overflow-x-auto scrollbar-hide px-3 sm:px-5 pb-2 xl:pb-0 shrink-0">
+          {/* Action Toolbar (scrolls horizontally on mobile, single row on desktop).
+              py-2.5 gives the controls equal space above and below on mobile - it
+              previously had pb-2 only, so they sat flush against the row above.
+              On desktop xl:h-16 restores the header height the brand used to set
+              and items-center on the parent centres the controls in it; without
+              it the buttons touched both borders. */}
+          <div className="flex items-center gap-2 sm:gap-3 w-full xl:w-auto overflow-x-auto scrollbar-hide px-3 sm:px-5 py-2.5 xl:py-0 xl:h-16 shrink-0">
             
             {/* Center: Frosted Undo / Redo & Save / Load Project Tools */}
             <div className="flex items-center gap-2 shrink-0">
