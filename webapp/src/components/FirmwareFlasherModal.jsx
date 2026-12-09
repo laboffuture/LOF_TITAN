@@ -1,7 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { X, CheckCircle2, AlertTriangle, Loader2, Sparkles, RefreshCw, Zap } from 'lucide-react';
-import { cld } from '../lib/cld';
-import { asset } from '../lib/asset';
 import { ESPLoader, Transport } from 'esptool-js';
 
 export function FirmwareFlasherModal({ isOpen, onClose, onDisconnectCurrent }) {
@@ -166,26 +164,11 @@ export function FirmwareFlasherModal({ isOpen, onClose, onDisconnectCurrent }) {
         
         {/* Header */}
         <div className="p-4 sm:p-6 border-b border-line flex items-center justify-between gap-3 bg-panel">
-          <div className="flex items-center gap-3">
-            <div className="relative w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-full overflow-hidden shadow-lg border border-line-strong bg-white flex items-center justify-center">
-              <img
-                src={cld('lof-titan/lof-normal', 192)}
-                alt="LOF ORIX"
-                decoding="async"
-                className="w-full h-full object-contain p-1"
-                onError={(e) => { e.target.src = asset('logo.webp'); }}
-              />
-            </div>
-            <div>
-              <h2 className="text-lg sm:text-xl font-heading tracking-[-0.02em] font-bold text-heading flex flex-wrap items-center gap-2">
-                LOF ORIX Firmware Flasher
-                <span className="text-xs font-mono font-normal bg-purple-500/20 text-purple-600 px-2 py-0.5 rounded-full border border-purple-500/30">
-                  ESP32-S3 N16R8
-                </span>
-              </h2>
-
-            </div>
-          </div>
+          {/* Same two tokens as the nav, Block Code, Serial Monitor and AI
+              Assistant - the logo navy on light, near-white on dark. */}
+          <h2 className="font-heading font-black text-lg sm:text-xl tracking-wider text-navy dark:text-heading whitespace-nowrap shrink-0">
+            FIRMWARE FLASHER
+          </h2>
 
           <button 
             disabled={flashing}
