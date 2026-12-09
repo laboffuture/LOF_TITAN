@@ -641,7 +641,7 @@ export function BlocklyIDE({ isOpen, onClose, device, onUploadCode }) {
               on desktop match the toolbar's height, so both sides of the bar
               share one baseline. */}
           <div className="flex items-center justify-between w-full xl:w-auto h-12 xl:h-16 px-3 sm:px-5">
-            <h2 className="font-heading font-black text-lg sm:text-xl tracking-wider text-black dark:text-white whitespace-nowrap">
+            <h2 className="font-heading font-black text-lg sm:text-xl tracking-wider text-navy dark:text-heading whitespace-nowrap">
               BLOCK CODE
             </h2>
             {/* Close Button (Visible only on Mobile/Tablet in top row) */}
