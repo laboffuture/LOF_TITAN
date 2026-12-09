@@ -24,7 +24,6 @@ import {
   ChevronRight, 
   CornerDownLeft,
   FileCode,
-  Zap,
   Lightbulb,
   Flame,
   ArrowRight
@@ -33,13 +32,6 @@ import {
 // No key here any more. Vite inlines import.meta.env into the public bundle,
 // so VITE_GEMINI_API_KEY was readable by every visitor. The key now lives in
 // server/.env and is used only by /api/ai/generate.
-
-// Only Latest 3.5 and 3.6 Models
-const GEMINI_MODELS = [
-  { id: "gemini-3.6-flash", name: "Gemini 3.6 Flash Live", desc: "Latest real-time low-latency robotics model (Recommended)" },
-  { id: "gemini-3.5-flash-lite", name: "Gemini 3.5 Flash Lite", desc: "Ultra lightweight and lightning fast response model" },
-  { id: "gemini-3.6-pro", name: "Gemini 3.6 Pro", desc: "Deep reasoning step-by-step autonomous robotics logic" }
-];
 
 // TITAN_SYSTEM_PROMPT moved to server/src/titanPrompt.js - it is prepended
 // server-side so the client cannot shrink or replace the hardware briefing.
@@ -57,16 +49,6 @@ const PROMPT_SUGGESTIONS = [
 ];
 
 export function AIAssistantIDE({ isOpen, onClose, device, onUploadCode }) {
-  const [selectedModel, setSelectedModel] = useState(() => {
-    const saved = localStorage.getItem("titan_gemini_model");
-    // Always default to gemini-3.6-flash (confirmed working)
-    if (!saved || saved.includes("2.") || saved.includes("1.") || saved === "gemini-3.5-flash-lite") {
-      localStorage.setItem("titan_gemini_model", "gemini-3.6-flash");
-      return "gemini-3.6-flash";
-    }
-    return saved;
-  });
-
   const [showPythonDrawer, setShowPythonDrawer] = useState(false);
   const [showSerialMonitor, setShowSerialMonitor] = useState(false);
 
@@ -184,7 +166,6 @@ if __name__ == '__main__':
       const data = await api('/ai/generate', {
         method: 'POST',
         body: {
-          model: selectedModel,
           messages: newMessages.map((m) => ({ role: m.role, text: m.text })),
         },
       });
@@ -413,26 +394,8 @@ if __name__ == '__main__':
           {/* Action Toolbar (Scrollable horizontally on mobile, flex row on desktop) */}
           <div className="flex items-center gap-2 sm:gap-2.5 w-full xl:w-auto overflow-x-auto scrollbar-hide px-3 sm:px-5 pb-2 xl:pb-0 shrink-0">
             
-            {/* Center: Model Selector, API Key & Save/Open Project Tools */}
+            {/* Center: Save/Open Project Tools */}
             <div className="flex items-center gap-2 shrink-0">
-              {/* Model Selector Dropdown */}
-              <div className="flex items-center bg-slate-50 border border-slate-200 rounded-full px-2.5 sm:px-3 py-1 text-xs gap-1.5 sm:gap-2 shadow-xs shrink-0">
-                <Zap size={13} className="text-amber-500" />
-                <select 
-                  value={selectedModel}
-                  onChange={(e) => {
-                    setSelectedModel(e.target.value);
-                    localStorage.setItem("titan_gemini_model", e.target.value);
-                  }}
-                  className="bg-transparent text-slate-700 font-semibold focus:outline-none cursor-pointer text-xs"
-                >
-                  {GEMINI_MODELS.map(m => (
-                    <option key={m.id} value={m.id} className="bg-white text-slate-800">
-                      {m.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
 
 
               {/* Save / Open File Pill */}
