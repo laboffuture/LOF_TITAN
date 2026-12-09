@@ -664,38 +664,6 @@ if __name__ == '__main__':
               </form>
             </div>
 
-            {/* Bottom Footer Section: LAB OF FUTURE Logo & Corner Lunar Landscape Artwork */}
-            <div className="shrink-0 hidden sm:flex flex-col items-center bg-white border-t border-slate-100 select-none overflow-hidden relative h-16">
-              <div className="w-full px-4 pt-1 z-10 flex items-center justify-center">
-                {/* Two wordmark files, one per theme, the same pair the nav uses:
-                    the navy mark on light surfaces, the white one on dark. This
-                    footer sits on bg-white, which follows the theme, so a single
-                    navy mark would all but vanish once the panel goes dark. The
-                    path has no assets/ prefix - the file is at the public/ root. The
-                    old assets/ copy never existed: dev served the SPA fallback HTML
-                    in its place and the build 404s, so it rendered broken. */}
-                <img 
-                  src={asset('lab_of_future_logo.webp')} 
-                  alt="Lab of Future - Be Curious" 
-                  decoding="async"
-                  className="w-28 h-auto object-contain drop-shadow-xs dark:hidden"
-                />
-                <img 
-                  src={asset('logo.webp')} 
-                  alt="Lab of Future - Be Curious" 
-                  decoding="async"
-                  className="hidden w-28 h-auto object-contain drop-shadow-xs dark:block"
-                />
-              </div>
-              <img 
-                src={cld('lof-titan/lunar-landscape')}
-                alt="Lunar Landscape" 
-                decoding="async"
-                className="absolute inset-0 w-full h-full object-cover object-bottom pointer-events-none opacity-40"
-                onError={(e) => { e.target.style.display = 'none'; }}
-              />
-            </div>
-
             {/* Integrated Serial Monitor Bottom Panel */}
             {showSerialMonitor && (
               <div className="serial-panel h-40 sm:h-56 bg-[#0A1120] border-t border-slate-700/80 flex flex-col z-30 shadow-[0_-5px_25px_rgba(0,0,0,0.3)] animate-fade-in shrink-0">
