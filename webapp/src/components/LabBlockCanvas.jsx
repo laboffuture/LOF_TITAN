@@ -54,8 +54,9 @@ export function LabBlockCanvas({ program, onCodeChange, className = '' }) {
       zoom: {
         controls: true,
         wheel: true,
-        // A shade under 1 so the seeded program fits a lab-sized panel without
-        // the student having to zoom out first.
+        // Only the scale before fitProgram runs. A fixed guess cannot suit
+        // every lab - the longer seeds are eight statements deep and ran off
+        // the bottom at 0.9 - so the real starting scale is measured below.
         startScale: 0.9,
         maxScale: 2.5,
         minScale: 0.4,
@@ -93,7 +94,22 @@ export function LabBlockCanvas({ program, onCodeChange, className = '' }) {
     const resize = () => Blockly.svgResize(workspace);
     const observer = new ResizeObserver(resize);
     observer.observe(host);
-    const settle = setTimeout(resize, 80);
+
+    // Scale the seeded program to the panel so the whole thing is visible
+    // without scrolling. It waits for the same settle as the resize above:
+    // zoomToFit measures the viewport, and before the panel has reached its
+    // final size it would fit the blocks to the wrong box.
+    const fitProgram = () => {
+      resize();
+      // An empty canvas has nothing to fit.
+      if (!workspace.getTopBlocks(false).length) return;
+      workspace.zoomToFit();
+      // zoomToFit scales up as readily as down, as far as maxScale, so a
+      // short lab would otherwise open magnified. Natural size is the cap.
+      if (workspace.getScale() > 1) workspace.setScale(1);
+      workspace.scrollCenter();
+    };
+    const settle = setTimeout(fitProgram, 80);
 
     return () => {
       clearTimeout(settle);
