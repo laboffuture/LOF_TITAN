@@ -135,8 +135,8 @@ function App() {
                 alt="Lab of Future"
                 className="hidden h-8 md:h-9 w-auto object-contain dark:block"
               />
-              <h1 className="text-lg sm:text-xl font-heading font-[750] tracking-[-0.02em] text-heading truncate">
-                LOF TITAN
+              <h1 className="text-xl sm:text-2xl font-heading font-[800] tracking-[-0.02em] text-heading truncate">
+                LOF ORIX
               </h1>
             </Link>
 
