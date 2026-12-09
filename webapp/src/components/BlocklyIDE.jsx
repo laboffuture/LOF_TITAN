@@ -632,16 +632,18 @@ export function BlocklyIDE({ isOpen, onClose, device, onUploadCode }) {
       <div className="relative w-full h-full flex flex-col bg-canvas overflow-hidden">
         
         {/* Top Header Bar - Intelligent Responsive Layout */}
-        <div className="flex flex-col xl:flex-row items-center xl:justify-end border-b border-line/80 bg-white/90 backdrop-blur-md shrink-0 z-20">
+        <div className="flex flex-col xl:flex-row items-center xl:justify-between border-b border-line/80 bg-white/90 backdrop-blur-md shrink-0 z-20">
           
-          {/* Mobile/tablet close row. The lunar avatar and the LOF TITAN
-              wordmark that used to sit at its left are gone, so this row now
-              carries only the close button. justify-end keeps that button on
-              the right - justify-between would push a lone child to the left -
-              and xl:hidden drops the row on desktop, where it would otherwise
-              be an empty 56-64px band. Desktop keeps its own close button in
-              the toolbar below. */}
-          <div className="flex items-center justify-end w-full xl:hidden h-12 px-3 sm:px-5">
+          {/* Title row, shown at every width. The BLOCK CODE heading sits left;
+              on mobile/tablet the close button sits opposite it, and on desktop
+              that button is hidden here because the toolbar carries its own, so
+              the row collapses to the heading alone. h-12 on mobile and xl:h-16
+              on desktop match the toolbar's height, so both sides of the bar
+              share one baseline. */}
+          <div className="flex items-center justify-between w-full xl:w-auto h-12 xl:h-16 px-3 sm:px-5">
+            <h2 className="font-heading font-extrabold text-base sm:text-lg tracking-wider text-slate-700 whitespace-nowrap">
+              BLOCK CODE
+            </h2>
             {/* Close Button (Visible only on Mobile/Tablet in top row) */}
             <button 
               onClick={onClose} 
