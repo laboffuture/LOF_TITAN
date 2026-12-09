@@ -1061,14 +1061,12 @@ while True:
                     the Python tab shows and the footer uploads. */}
                 {experimentTab === 'blocks' && (
                   <div className="space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs font-extrabold uppercase text-slate-600 tracking-wider">
-                        Block Studio Visual Workspace
-                      </span>
-                      <span className="text-[11px] font-semibold text-slate-500">
-                        Drag to rearrange - the Python updates as you go
-                      </span>
-                    </div>
+                    {/* The hint that used to sit opposite this label is gone,
+                        so the row is a single element and the flex wrapper it
+                        needed went with it. */}
+                    <span className="block text-xs font-extrabold uppercase text-slate-600 tracking-wider">
+                      Block Studio Visual Workspace
+                    </span>
 
                     <LabBlockCanvas
                       program={blockProgram}
