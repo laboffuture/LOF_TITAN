@@ -30,6 +30,7 @@ import { Img } from './Img';
 import { LabBlockCanvas } from './LabBlockCanvas';
 import { labProgram } from '../blockly/labPrograms';
 import { cld } from '../lib/cld';
+import { useSearchParams } from 'react-router-dom';
 import { HeroSky, PageWatermarks } from './SpaceArt';
 import { NavSlot } from './NavSlot';
 
@@ -63,7 +64,34 @@ export function ProjectStoreDetailModal({
   if (!isOpen || !project) return null;
 
   const [activeComponentTab, setActiveComponentTab] = useState(project.components?.[0]?.id || 'uv-sensor');
-  const [activeExperimentModal, setActiveExperimentModal] = useState(null);
+  /**
+   * Which lab is open lives in the URL, not in state, so that opening one is
+   * a real history entry.
+   *
+   * It used to be useState(null). Opening a lab changed nothing the browser
+   * could see, so leaving for Block Studio and pressing Back returned to a
+   * freshly mounted kit page with the lab gone - there was no entry holding
+   * it to come back to.
+   *
+   * Opening pushes, so Back closes the lab. Closing replaces, so a closed lab
+   * does not leave an entry to step through on the way out of the kit.
+   */
+  const [searchParams, setSearchParams] = useSearchParams();
+  const activeLabId = searchParams.get('lab');
+  // An unknown id resolves to null, which simply reads as "no lab open".
+  const activeExperimentModal =
+    (activeLabId && project.components?.find((c) => c.id === activeLabId)) || null;
+
+  const openExperiment = (comp) => {
+    const next = new URLSearchParams(searchParams);
+    next.set('lab', comp.id);
+    setSearchParams(next);
+  };
+  const closeExperiment = () => {
+    const next = new URLSearchParams(searchParams);
+    next.delete('lab');
+    setSearchParams(next, { replace: true });
+  };
   // Python generated from the lab's live block canvas. Empty until a canvas
   // mounts and reports, which is why activeCode only prefers it when the lab
   // actually has a block program to start from.
@@ -582,7 +610,7 @@ export function ProjectStoreDetailModal({
                         </div>
 
                         <button
-                          onClick={() => setActiveExperimentModal(comp)}
+                          onClick={() => openExperiment(comp)}
                           className="lof-primary w-full sm:w-auto px-6 py-3.5 rounded-2xl text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2.5 active:scale-95 cursor-pointer shrink-0"
                         >
                           <span>Launch Live Calibration Lab</span>
@@ -964,7 +992,7 @@ while True:
                   is py-3 rather than a fixed h-16. */}
               <div className="relative px-6 py-3 bg-white/95 backdrop-blur-md border-b border-slate-200 flex flex-col items-center gap-2.5 sm:flex-row sm:justify-between sm:gap-3 shrink-0">
                 <button
-                  onClick={() => setActiveExperimentModal(null)}
+                  onClick={closeExperiment}
                   className="absolute right-3 top-3 p-2 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition-colors cursor-pointer"
                   title="Close Experiment"
                 >
@@ -1118,10 +1146,11 @@ while True:
                   </button>
 
                   <button
-                    onClick={() => {
-                      setActiveExperimentModal(null);
-                      onOpenBlockCode?.();
-                    }}
+                    // The lab deliberately stays open in the URL. Clearing it
+                    // first was what made Back land on the bare kit page:
+                    // leaving it set means the entry we return to still names
+                    // this lab, so Back reopens it where it was left.
+                    onClick={() => onOpenBlockCode?.()}
                     className="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 shadow-2xs transition-all flex items-center gap-2 cursor-pointer active:scale-95"
                   >
                     <Code size={15} className="text-indigo-600" />
@@ -1131,7 +1160,7 @@ while True:
 
                 <div className="flex items-center gap-2.5">
                   <button
-                    onClick={() => setActiveExperimentModal(null)}
+                    onClick={closeExperiment}
                     className="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-500 hover:text-slate-800 transition-colors cursor-pointer"
                   >
                     Close
