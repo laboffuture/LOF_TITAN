@@ -40,8 +40,6 @@ import { registerCustomBlocks } from '../blockly/blocks/customBlocks';
 import { registerPythonGenerators, generateTitanWorkspaceCode } from '../blockly/generators/pythonGenerator';
 import { currentBlocklyTheme } from '../blockly/theme/lunarTheme';
 import { toolboxDefinition } from '../blockly/toolbox/toolboxDefinition';
-import { asset } from '../lib/asset';
-import { cld } from '../lib/cld';
 import '../blockly/blocklyCustom.css';
 import { TitanSimulatorModal } from '../simulator';
 
@@ -861,48 +859,6 @@ export function BlocklyIDE({ isOpen, onClose, device, onUploadCode }) {
                   </button>
                 );
               })}
-            </div>
-
-            {/* Bottom Footer Section: LAB OF FUTURE Logo & Corner Lunar Landscape */}
-            <div className="mt-auto shrink-0 flex flex-col items-center bg-white border-t border-slate-100/90 select-none">
-              
-              {/* Corner Lunar Landscape Artwork with Lowered Logo */}
-              <div className="relative w-full h-28 overflow-hidden flex flex-col justify-between">
-                
-                {/* Official LAB OF FUTURE Logo (Lowered) */}
-                <div className="w-full px-4 pt-2.5 z-10 flex items-center justify-center">
-                  {/* Two wordmark files, one per theme, the same pair the nav uses:
-                      the navy mark on light surfaces, the white one on dark. This
-                      footer sits on bg-white, which follows the theme, so a single
-                      navy mark would all but vanish once the panel goes dark. The
-                      path has no assets/ prefix - the file is at the public/ root. The
-                      old assets/ copy never existed: dev served the SPA fallback HTML
-                      in its place and the build 404s, so it rendered broken. */}
-                  <img 
-                    src={asset('lab_of_future_logo.webp')} 
-                    alt="Lab of Future - Be Curious" 
-                    decoding="async"
-                    className="w-32 h-auto object-contain drop-shadow-sm hover:scale-105 transition-transform dark:hidden"
-                  />
-                  <img 
-                    src={asset('logo.webp')} 
-                    alt="Lab of Future - Be Curious" 
-                    decoding="async"
-                    className="hidden w-32 h-auto object-contain drop-shadow-sm hover:scale-105 transition-transform dark:block"
-                  />
-                </div>
-
-                <img 
-                  src={cld('lof-titan/lunar-landscape')}
-                  alt="Lunar Landscape" 
-                  decoding="async"
-                  className="absolute inset-0 w-full h-full object-cover object-bottom pointer-events-none"
-                  onError={(e) => {
-                    e.target.style.display = 'none';
-                  }}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-transparent via-white/10 to-white/85 pointer-events-none" />
-              </div>
             </div>
           </div>
 
