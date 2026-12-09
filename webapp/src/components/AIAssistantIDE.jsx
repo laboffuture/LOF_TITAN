@@ -697,11 +697,24 @@ if __name__ == '__main__':
             {/* Bottom Footer Section: LAB OF FUTURE Logo & Corner Lunar Landscape Artwork */}
             <div className="shrink-0 flex flex-col items-center bg-white border-t border-slate-100 select-none overflow-hidden relative h-16">
               <div className="w-full px-4 pt-1 z-10 flex items-center justify-center">
+                {/* Two wordmark files, one per theme, the same pair the nav uses:
+                    the navy mark on light surfaces, the white one on dark. This
+                    footer sits on bg-white, which follows the theme, so a single
+                    navy mark would all but vanish once the panel goes dark. The
+                    path has no assets/ prefix - the file is at the public/ root. The
+                    old assets/ copy never existed: dev served the SPA fallback HTML
+                    in its place and the build 404s, so it rendered broken. */}
                 <img 
-                  src={asset('assets/lab_of_future_logo.webp')} 
+                  src={asset('lab_of_future_logo.webp')} 
                   alt="Lab of Future - Be Curious" 
                   decoding="async"
-                  className="w-28 h-auto object-contain drop-shadow-xs"
+                  className="w-28 h-auto object-contain drop-shadow-xs dark:hidden"
+                />
+                <img 
+                  src={asset('logo.webp')} 
+                  alt="Lab of Future - Be Curious" 
+                  decoding="async"
+                  className="hidden w-28 h-auto object-contain drop-shadow-xs dark:block"
                 />
               </div>
               <img 
