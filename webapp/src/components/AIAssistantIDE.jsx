@@ -26,7 +26,6 @@ import {
   FileCode,
   Zap,
   Lightbulb,
-  Key,
   Flame,
   ArrowRight
 } from 'lucide-react';
@@ -68,7 +67,6 @@ export function AIAssistantIDE({ isOpen, onClose, device, onUploadCode }) {
     return saved;
   });
 
-  const [showSettings, setShowSettings] = useState(false);
   const [showPythonDrawer, setShowPythonDrawer] = useState(false);
   const [showSerialMonitor, setShowSerialMonitor] = useState(false);
 
@@ -221,11 +219,6 @@ if __name__ == '__main__':
     } finally {
       setIsLoading(false);
     }
-  };
-
-  const handleSaveSettings = () => {
-    localStorage.setItem("titan_gemini_model", selectedModel);
-    setShowSettings(false);
   };
 
   const handleCopyCode = () => {
@@ -441,15 +434,6 @@ if __name__ == '__main__':
                 </select>
               </div>
 
-              {/* API Key Settings Button */}
-              <button 
-                onClick={() => setShowSettings(true)}
-                className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 transition-colors shadow-xs shrink-0"
-                title="Configure Gemini API Key"
-              >
-                <Key size={13} className="text-amber-500" />
-                <span className="hidden sm:inline">API Key</span>
-              </button>
 
               {/* Save / Open File Pill */}
               <div className="frosted-pill px-2.5 sm:px-3 py-1 rounded-full flex items-center gap-2 sm:gap-2.5 text-slate-600 bg-slate-50 border border-slate-200 shrink-0 shadow-xs">
@@ -850,61 +834,6 @@ if __name__ == '__main__':
 
         </div>
 
-        {/* API Settings Modal */}
-        {showSettings && (
-          <div className="fixed inset-x-0 bottom-0 top-[var(--app-nav-h,0px)] z-[150] bg-black/70 flex items-center justify-center p-4 backdrop-blur-sm animate-fade-in">
-            <div className="bg-white border border-slate-200 p-6 rounded-2xl max-w-md w-full shadow-2xl space-y-4 text-slate-800">
-              
-              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-                <div className="flex items-center gap-2 text-base font-bold text-slate-800">
-                  <Key size={18} className="text-amber-500" />
-                  <span>Gemini AI Configuration</span>
-                </div>
-                <button 
-                  onClick={() => setShowSettings(false)}
-                  className="text-slate-400 hover:text-slate-700 p-1 rounded-lg transition-colors"
-                >
-                  <X size={18} />
-                </button>
-              </div>
-
-              <div className="space-y-3 text-xs">
-                <div>
-                  <label className="block text-slate-700 font-semibold mb-1.5">
-                    Active AI Model:
-                  </label>
-                  <select
-                    value={selectedModel}
-                    onChange={(e) => setSelectedModel(e.target.value)}
-                    className="w-full bg-slate-50 text-slate-800 text-xs px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-amber-500 cursor-pointer font-semibold"
-                  >
-                    {GEMINI_MODELS.map(m => (
-                      <option key={m.id} value={m.id}>
-                        {m.name} - {m.desc}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              <div className="pt-3 border-t border-slate-200 flex justify-end gap-2">
-                <button
-                  onClick={() => setShowSettings(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
-                >
-                  Cancel
-                </button>
-                <button
-                  onClick={handleSaveSettings}
-                  className="lof-primary border px-4 py-2 rounded-lg text-xs font-bold text-white transition-all active:scale-95"
-                >
-                  Save Settings
-                </button>
-              </div>
-
-            </div>
-          </div>
-        )}
 
       </div>
     </div>
