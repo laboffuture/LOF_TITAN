@@ -404,7 +404,7 @@ if __name__ == '__main__':
                 Serial Monitor - the logo navy on light, near-white on dark -
                 so all of them move together if the palette changes. */}
             <h2 className="font-heading font-black text-lg sm:text-xl tracking-wider text-navy dark:text-heading whitespace-nowrap shrink-0">
-              AI Assistant
+              AI ASSISTANT
             </h2>
 
             {/* Close Button (Visible only on Mobile/Tablet in top row) */}
