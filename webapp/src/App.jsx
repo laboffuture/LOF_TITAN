@@ -38,6 +38,17 @@ const NAV_BTN =
 // Guide: line icons on a 1.8 stroke; muted at rest, red when active.
 const ICON = { size: 18, strokeWidth: 1.8 };
 
+// The device reports enum-ish statuses. DISCONNECTED and especially
+// WAITING_FOR_CONNECTION are far too long for a phone, where the pill
+// clipped them mid-word. Compact mode shows a short label instead; the
+// desktop pill, which has the room, still shows the raw value.
+const SHORT_STATUS = {
+  DISCONNECTED: 'Offline',
+  WAITING_FOR_CONNECTION: 'Waiting',
+  CONNECTED_IDLE: 'Ready',
+  RUNNING: 'Running',
+};
+
 function StatusPill({ device, compact }) {
   return (
     <span
@@ -56,7 +67,7 @@ function StatusPill({ device, compact }) {
           device.connected ? 'bg-green-500' : 'bg-faint'
         }`}
       />
-      <span className={compact ? 'truncate max-w-[80px] sm:max-w-full' : ''}>{device.status}</span>
+      <span className={compact ? 'truncate max-w-[90px] sm:max-w-full' : ''}>{compact ? SHORT_STATUS[device.status] || device.status : device.status}</span>
     </span>
   );
 }
@@ -107,12 +118,14 @@ function App() {
 
       {showNav && (
         <nav ref={navRef} className="glass-panel mx-2 md:mx-4 mt-2 md:mt-4 px-3 md:px-5 py-3 flex flex-col xl:flex-row items-center justify-between rounded-2xl sticky top-2 md:top-4 z-50 gap-3 xl:gap-0">
-          {/* The brand is centred in its row rather than pinned left. On mobile
-              the status sits absolutely to the right so it cannot push the
-              wordmark off-centre; from xl the nav is a single row and the brand
-              centres between the status block and the action buttons. */}
-          <div className="relative flex items-center justify-center w-full xl:w-auto gap-2 sm:gap-4">
-            <Link to={EMBED_HOME || '/'} className="flex items-center gap-2 md:gap-4">
+          {/* Below xl the brand and the status share one row, both in flow.
+              The status used to be absolutely positioned so it could not push
+              the wordmark off-centre, but out of flow it reserved no width and
+              the brand ran straight underneath it on a narrow screen. They now
+              sit at opposite ends and the brand truncates instead of colliding.
+              From xl the nav is a single row and the brand centres as before. */}
+          <div className="flex items-center justify-between xl:justify-center w-full xl:w-auto gap-2 sm:gap-4 min-w-0">
+            <Link to={EMBED_HOME || '/'} className="flex items-center gap-2 md:gap-4 min-w-0">
               {/* Two wordmark files, one per theme: lab_of_future_logo.webp is
                   the navy-on-transparent mark for light surfaces, logo.webp the
                   white one for dark. Both sit in the markup and CSS shows one,
@@ -147,9 +160,9 @@ function App() {
               </h1>
             </Link>
 
-            <div className="absolute right-0 flex flex-col text-right xl:hidden">
+            <div className="shrink-0 flex flex-col text-right xl:hidden">
               <span className="text-[10.5px] text-muted font-bold tracking-[0.12em] uppercase truncate max-w-[100px] sm:max-w-[150px]">
-                {device.deviceName || (device.connected ? 'ORIX' : 'Offline')}
+                {device.deviceName || (device.connected ? 'ORIX' : 'No device')}
               </span>
               <StatusPill device={device} compact />
             </div>
