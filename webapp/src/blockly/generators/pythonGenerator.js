@@ -1,7 +1,7 @@
 import { pythonGenerator, Order } from 'blockly/python';
 
 export function registerPythonGenerators() {
-  // ================= 1. TITAN BASE / START BLOCK (SCRATCH FLAG EQUIVALENT) =================
+  // ================= 1. ORIX BASE / START BLOCK (SCRATCH FLAG EQUIVALENT) =================
   pythonGenerator.forBlock['titan_start'] = function(block) {
     const branch = pythonGenerator.statementToCode(block, 'DO') || '    pass\n';
     return `def main():\n${branch}\nif __name__ == '__main__':\n    main()\n`;
@@ -10,7 +10,7 @@ export function registerPythonGenerators() {
   pythonGenerator.forBlock['project_info'] = function(block) {
     const author = block.getFieldValue('AUTHOR') || 'User';
     const desc = block.getFieldValue('DESCRIPTION') || 'My project';
-    return `# ==========================================\n# LOF TITAN Project\n# Author: ${author}\n# Description: ${desc}\n# ==========================================\n\n`;
+    return `# ==========================================\n# LOF ORIX Project\n# Author: ${author}\n# Description: ${desc}\n# ==========================================\n\n`;
   };
 
   pythonGenerator.INDENT = '  ';
@@ -2107,7 +2107,7 @@ def _read_ds18b20(pin=2, val_type="TEMP_C"):
 const VL53L0X_DRIVER_CODE = `
 # ================= VL53L1X / VL53L0X LASER TOF DRIVER =================
 class VL53L1X:
-    """Single-file MicroPython driver for VL53L1X Laser ToF distance sensor (LOF TITAN)."""
+    """Single-file MicroPython driver for VL53L1X Laser ToF distance sensor (LOF ORIX)."""
     def __init__(self, i2c=None, address=0x29, offset_mm=0):
         self.i2c = i2c if i2c else _get_shared_i2c()
         self.address = address
@@ -2413,7 +2413,7 @@ def _get_pwm(pin, freq=1000):
   if (hasSoftSPI) machineImports.push('SoftSPI');
   if (hasUart) machineImports.push('UART');
 
-  let importHeader = '# ================= LOF TITAN MAIN =================\n';
+  let importHeader = '# ================= LOF ORIX MAIN =================\n';
   if (hasTime) {
     importHeader += 'import time\n';
   }

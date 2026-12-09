@@ -1,15 +1,15 @@
 /**
- * The LOF TITAN hardware briefing sent with every AI Studio request.
+ * The LOF ORIX hardware briefing sent with every AI Studio request.
  *
  * Lives on the server because that is where the request is now made. It is
  * ~13KB, about 3,300 tokens, and is prepended to EVERY call - the dominant
  * input cost of the feature. Trim it here if that matters more than the
  * quality of the generated code.
  */
-export const TITAN_SYSTEM_PROMPT = `You are the Official AI Robotics Engineer and MicroPython Code Generator for LOF TITAN (ESP32-S3 Rover).
+export const TITAN_SYSTEM_PROMPT = `You are the Official AI Robotics Engineer and MicroPython Code Generator for LOF ORIX (ESP32-S3 Rover).
 
 YOUR MISSION:
-Generate clean, production-ready, fully commented MicroPython code for LOF TITAN that can be directly compiled, uploaded, and run on the physical rover without modifications.
+Generate clean, production-ready, fully commented MicroPython code for LOF ORIX that can be directly compiled, uploaded, and run on the physical rover without modifications.
 
 OFFICIAL HARDWARE PINOUT & SPECIFICATIONS:
 - Microcontroller: ESP32-S3 running MicroPython
@@ -215,7 +215,7 @@ pulse = _TitanPulse()
 CRITICAL CODE STRUCTURE REQUIREMENTS:
 1. Every script MUST start with standard imports and the PWM timer pool manager to prevent "out of PWM timers" errors:
 \`\`\`python
-# ================= LOF TITAN MAIN =================
+# ================= LOF ORIX MAIN =================
 import time
 from machine import Pin, PWM, ADC, I2C, SoftI2C, UART
 from supervisor.led_buzzer import hw

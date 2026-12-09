@@ -114,7 +114,7 @@ const chain = (steps) =>
   steps.reduceRight((next, step) => (next ? { ...step, next: { block: next } } : step), null);
 
 /**
- * TITAN Start -> repeat while -> the given steps.
+ * ORIX Start -> repeat while -> the given steps.
  *
  * BOOL is deliberately left unconnected: the generator falls back to `True`
  * when it is empty, so this produces `while True:` without needing a literal
@@ -152,12 +152,12 @@ const loopBlock = (condition, steps) => ({
 
 /**
  * A workspace shaped like a Block Studio export: a project-info header plus
- * TITAN Start -> setup statements -> repeat while <condition> -> steps. Use
+ * ORIX Start -> setup statements -> repeat while <condition> -> steps. Use
  * this when the program came from an actual .lofproject export, so the lab
  * reproduces it exactly.
  *
  * `setup` is for the one-off statements an export runs before its loop - an
- * OLED init, say - which have to sit inside TITAN Start ahead of the loop
+ * OLED init, say - which have to sit inside ORIX Start ahead of the loop
  * rather than inside it.
  */
 const exportedProgram = (description, setup, condition, steps) => ({
@@ -317,7 +317,7 @@ export const LAB_PROGRAMS = {
   ),
 
   // Anemometer's 1.3-inch OLED. The first export with setup: the panel is
-  // initialised once inside TITAN Start, before the loop, then the loop draws
+  // initialised once inside ORIX Start, before the loop, then the loop draws
   // text at 0,0 every second. SH1106 is the 1.3-inch controller, which is the
   // panel this kit ships - a 0.96-inch kit would want SSD1306 instead, so this
   // is kit-scoped rather than keyed on the bare 'oled-display' that 8 other
@@ -355,7 +355,7 @@ export const LAB_PROGRAMS = {
   // which the block is wired to, so the program carries across unchanged.
   // navigation-radar's ultrasonic sensor is the remaining one of this type.
   // Terrain Trek's MPU6050. Like the OLED seeds this has setup: the sensor is
-  // woken once inside TITAN Start, then the loop prints the X gyro rate every
+  // woken once inside ORIX Start, then the loop prints the X gyro rate every
   // second - enough to see the number move when the rover is turned.
   //
   // stability-scout and navigation-radar carry the same sensor under different
@@ -571,7 +571,7 @@ export const LAB_PROGRAMS = {
   ),
 
   // Same OLED test as AquaNova's, and the same 1.3-inch SH1106 panel: init
-  // once inside TITAN Start, then redraw "lof" at the top-left every second.
+  // once inside ORIX Start, then redraw "lof" at the top-left every second.
   // Kit-scoped because nine kits share the 'oled-display' id.
   'lostbot-cooling/oled-display': exportedProgram(
     'oled test code',

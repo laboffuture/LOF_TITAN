@@ -54,7 +54,7 @@ export function SerialMonitorModal({ isOpen, onClose, device }) {
         {/* Top Header Bar - Clean White Lunar Header */}
         <div className="h-14 sm:h-16 px-4 sm:px-5 flex items-center justify-between border-b border-slate-200/80 bg-white shrink-0 z-20 gap-3">
           
-          {/* Top Left: LOF TITAN Logo & Branding */}
+          {/* Top Left: LOF ORIX Logo & Branding */}
           <div className="flex items-center gap-2.5 shrink-0">
             {/* bg-white and object-contain, not object-cover: the source is a
                 transparent 342x360 PNG, so cover would crop it and the alpha
@@ -62,7 +62,7 @@ export function SerialMonitorModal({ isOpen, onClose, device }) {
             <div className="relative w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-full overflow-hidden shadow-xs border border-slate-200 bg-white flex items-center justify-center">
               <img
                 src={cld('lof-titan/lof-normal', 192)}
-                alt="LOF TITAN"
+                alt="LOF ORIX"
                 decoding="async"
                 className="w-full h-full object-contain p-1"
                 onError={(e) => { e.target.src = asset('logo.webp'); }}
@@ -70,7 +70,7 @@ export function SerialMonitorModal({ isOpen, onClose, device }) {
             </div>
             <div className="flex items-center gap-2">
               <span className="font-heading font-[750] text-lg tracking-wider text-slate-700">
-                LOF TITAN
+                LOF ORIX
               </span>
               <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" /> Serial REPL
@@ -82,7 +82,7 @@ export function SerialMonitorModal({ isOpen, onClose, device }) {
           <div className="hidden sm:flex items-center bg-slate-50 border border-slate-200 rounded-full px-3.5 py-0.5 text-xs gap-2 shadow-xs">
             <span className="text-slate-500 font-medium text-[11px]">Device:</span>
             <span className={`font-bold text-xs uppercase ${device?.status === 'CONNECTED_IDLE' ? 'text-emerald-600' : 'text-amber-600'}`}>
-              {device?.deviceName || device?.status || 'TITAN ROVER'}
+              {device?.deviceName || device?.status || 'ORIX ROVER'}
             </span>
           </div>
 
@@ -184,7 +184,7 @@ export function SerialMonitorModal({ isOpen, onClose, device }) {
               {!device?.consoleOutput ? (
                 <div className="text-slate-500 italic flex items-center gap-2">
                   <Terminal size={14} />
-                  <span>Waiting for serial REPL data from LOF TITAN...</span>
+                  <span>Waiting for serial REPL data from LOF ORIX...</span>
                 </div>
               ) : (
                 <pre className="whitespace-pre-wrap break-all leading-relaxed font-mono">

@@ -74,7 +74,7 @@ export function Redeem() {
                 <CheckCircle2 size={18} className="text-emerald-600 shrink-0 mt-0.5" />
                 <div className="text-sm text-emerald-600">
                   <strong className="block text-emerald-600">{kitName} unlocked.</strong>
-                  It is now on your account, along with the LOF TITAN tools.
+                  It is now on your account, along with the LOF ORIX tools.
                 </div>
               </div>
               <div className="flex gap-2">

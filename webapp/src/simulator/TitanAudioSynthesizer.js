@@ -1,4 +1,4 @@
-// Web Audio API Sound Synthesizer for LOF TITAN Buzzer (GPIO 20)
+// Web Audio API Sound Synthesizer for LOF ORIX Buzzer (GPIO 20)
 
 class TitanAudioSynthesizer {
   constructor() {

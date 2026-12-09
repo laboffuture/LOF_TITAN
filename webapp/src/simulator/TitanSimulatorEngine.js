@@ -1,7 +1,7 @@
 import { titanAudio } from './TitanAudioSynthesizer.js';
 
 /**
- * LOF TITAN Hardware Simulation Engine
+ * LOF ORIX Hardware Simulation Engine
  * Full MicroPython Execution Runtime & AST Transpiler.
  * Accurately simulates Rover robotics, 3-UV sensors, Wi-Fi AP, Motor Drivers, OLED, and peripherals.
  */
@@ -174,7 +174,7 @@ export class TitanSimulatorEngine {
 
   log(msg) {
     const text = String(msg);
-    console.log("[TITAN LOG]", text);
+    console.log("[ORIX LOG]", text);
     for (const listener of this.logListeners) {
       listener(text);
     }
@@ -763,7 +763,7 @@ export class TitanSimulatorEngine {
     this.isPaused = false;
     this.abortController = new AbortController();
 
-    this.log("=== LOF TITAN SIMULATION REPL ACTIVE ===");
+    this.log("=== LOF ORIX SIMULATION REPL ACTIVE ===");
     this.initOLED();
 
     try {
@@ -1153,7 +1153,7 @@ export class TitanSimulatorEngine {
     this.isPaused = false;
     this.abortController = new AbortController();
 
-    this.log("=== LOF TITAN MICROPYTHON REPL ===");
+    this.log("=== LOF ORIX MICROPYTHON REPL ===");
     this.initOLED();
 
     try {
@@ -1910,7 +1910,7 @@ export class TitanSimulatorEngine {
     this.stop();
     this.state = this._getInitialState();
     this._notify();
-    this.log(">>> LOF TITAN board reset to default state.");
+    this.log(">>> LOF ORIX board reset to default state.");
   }
 }
 

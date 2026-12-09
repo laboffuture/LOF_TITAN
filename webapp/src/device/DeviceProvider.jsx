@@ -22,7 +22,7 @@ export function DeviceProvider({ children }) {
         await device.uploadProgram(filename, code, setUploadProgress);
       } catch (error) {
         console.error(error);
-        alert('Upload to TITAN failed: ' + error.message);
+        alert('Upload to ORIX failed: ' + error.message);
       }
       setTimeout(() => setUploadProgress(null), 1000);
     },

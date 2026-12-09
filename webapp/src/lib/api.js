@@ -1,5 +1,5 @@
 /**
- * Thin fetch wrapper for the LOF TITAN API.
+ * Thin fetch wrapper for the LOF ORIX API.
  *
  * In development Vite proxies /api to the Express server, so requests are
  * same-origin and the httpOnly session cookie travels automatically. In
@@ -45,7 +45,7 @@ export async function api(path, { method = 'GET', body, ...rest } = {}) {
       throw new ApiError(
         res.status,
         'BAD_API_RESPONSE',
-        `Got HTTP ${res.status} from something that is not the LOF TITAN API. ` +
+        `Got HTTP ${res.status} from something that is not the LOF ORIX API. ` +
           `Check the API is running and that no other service holds its port.`
       );
     }

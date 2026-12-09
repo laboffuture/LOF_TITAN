@@ -1,12 +1,12 @@
-# Privacy Notice: LOF TITAN kit modules in your LMS
+# Privacy Notice: LOF ORIX kit modules in your LMS
 
 **Version 0.1 (draft) · Effective [date]**
 
-How the LOF TITAN robotics kit module handles student data when it is embedded as a
+How the LOF ORIX robotics kit module handles student data when it is embedded as a
 course activity, what leaves the browser, and what does not.
 
 > **This is a draft for legal review, not legal advice.** Every technical statement
-> below was checked against the LOF TITAN source code and is accurate as of this
+> below was checked against the LOF ORIX source code and is accurate as of this
 > version. Everything marked `[like this]` is a decision only your organisation can
 > make — legal entity, contact points and retention periods. Have a qualified
 > adviser review it before you publish it to schools.
@@ -15,17 +15,17 @@ course activity, what leaves the browser, and what does not.
 
 ## 1. Who we are and what this covers
 
-`[Legal entity name]` ("we") publishes LOF TITAN, a robotics learning platform built
-around the ESP32-S3 TITAN board. This notice explains what happens to personal data
-when a LOF TITAN kit module is placed inside your learning management system as an
+`[Legal entity name]` ("we") publishes LOF ORIX, a robotics learning platform built
+around the ESP32-S3 ORIX board. This notice explains what happens to personal data
+when a LOF ORIX kit module is placed inside your learning management system as an
 embedded activity.
 
 There are two distinct situations, and they handle data very differently:
 
 - **The embedded kit module** — a single kit shown inside an LMS course page, for
-  example `/embed/kit/invisible-line`. There is no LOF TITAN sign-in and no LOF TITAN
+  example `/embed/kit/invisible-line`. There is no LOF ORIX sign-in and no LOF ORIX
   account. This is what sections 3 to 7 describe.
-- **The full LOF TITAN platform** — the standalone site where learners have their own
+- **The full LOF ORIX platform** — the standalone site where learners have their own
   account. Section 8 describes it. It applies to you only if your learners use accounts.
 
 ## 2. The short version
@@ -57,7 +57,7 @@ There is no analytics or advertising code in the module, and no behavioural prof
 We verified this against the source: the application contains no analytics library, tag
 manager, advertising script or session-recording tool.
 
-The module also makes no calls to LOF TITAN's own servers while a student uses it. The
+The module also makes no calls to LOF ORIX's own servers while a student uses it. The
 kit guide, wiring diagrams, code and the block editor are all delivered as part of the
 page itself and run entirely in the browser.
 
@@ -99,7 +99,7 @@ Clearing the browser's site data removes them, and with them any unsaved project
 
 ## 6. Connecting the robot: USB and Bluetooth
 
-To program the TITAN board, the module uses the browser's own USB (Web Serial) and
+To program the ORIX board, the module uses the browser's own USB (Web Serial) and
 Bluetooth features. Three things are worth stating plainly for schools:
 
 - **The student is always asked first.** The browser shows its own device chooser, and
@@ -134,7 +134,7 @@ matters for a school assessment, so it is stated here in full:
 
 ## 8. Accounts on the full platform
 
-This section applies only where learners use LOF TITAN accounts rather than the embedded
+This section applies only where learners use LOF ORIX accounts rather than the embedded
 module. It is included so your assessment covers both.
 
 ### Account records
@@ -169,7 +169,7 @@ aggregate, to count how many learners are active in a city.
 
 ## 9. Children's data
 
-LOF TITAN is used in schools, so many learners are under 18. Two consequences follow, and
+LOF ORIX is used in schools, so many learners are under 18. Two consequences follow, and
 the embedded module was designed with them in mind.
 
 **India — Digital Personal Data Protection Act, 2023.** Processing a child's personal
@@ -257,7 +257,7 @@ the software.
 
 ---
 
-Prepared for `[Legal entity name]` as a draft. Technical statements describe LOF TITAN as
+Prepared for `[Legal entity name]` as a draft. Technical statements describe LOF ORIX as
 built at version 0.1 of this notice and were verified against the application's source
 code, including its third-party requests, browser storage, device permissions and
 server-side records.

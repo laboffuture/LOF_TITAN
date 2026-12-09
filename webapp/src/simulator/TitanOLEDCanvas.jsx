@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 
 /**
- * Ultra-Crisp High-DPI 128x64 OLED Display Emulator for LOF TITAN (I2C SDA: 7, SCL: 8)
+ * Ultra-Crisp High-DPI 128x64 OLED Display Emulator for LOF ORIX (I2C SDA: 7, SCL: 8)
  * Guarantees instantaneous repaints on every buffer update with razor-sharp typography.
  */
 export function TitanOLEDCanvas({ displayState }) {
@@ -38,7 +38,7 @@ export function TitanOLEDCanvas({ displayState }) {
     if (!displayState || !displayState.initialized) {
       ctx.fillStyle = '#1e293b';
       ctx.font = 'bold 12px monospace';
-      ctx.fillText('LOF TITAN OLED', 28, 55);
+      ctx.fillText('LOF ORIX OLED', 28, 55);
       ctx.fillStyle = '#334155';
       ctx.font = '10px monospace';
       ctx.fillText('I2C 0x3C STANDBY', 32, 80);

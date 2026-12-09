@@ -5,7 +5,7 @@ import { PREVIEW_MODE } from './backend';
  * LMS embed mode.
  *
  * Opening /embed/kit/<id> - as an iframe inside a Moodle page - shows that one
- * kit, header and tools included, without the LOF TITAN sign-in. The LMS is
+ * kit, header and tools included, without the LOF ORIX sign-in. The LMS is
  * what knows who the student is and what they bought, so the app does not ask
  * a second time. The student cannot wander off to the store or to other kits:
  * every route outside the kit and its tools leads back to the kit.

@@ -1,16 +1,16 @@
 import * as Blockly from 'blockly';
 
 export function registerCustomBlocks() {
-  // ================= 1. TITAN BASE / START BLOCK (SCRATCH FLAG EQUIVALENT) =================
+  // ================= 1. ORIX BASE / START BLOCK (SCRATCH FLAG EQUIVALENT) =================
   Blockly.Blocks['titan_start'] = {
     init: function() {
       this.appendDummyInput()
-          .appendField("TITAN")
+          .appendField("ORIX")
           .appendField("Start");
       this.appendStatementInput("DO")
           .setCheck(null);
       this.setStyle('project_blocks');
-      this.setTooltip("Base starting block for LOF Titan Rover (Equivalent to Scratch Green Flag)");
+      this.setTooltip("Base starting block for LOF ORIX Rover (Equivalent to Scratch Green Flag)");
       this.setHelpUrl("");
     }
   };

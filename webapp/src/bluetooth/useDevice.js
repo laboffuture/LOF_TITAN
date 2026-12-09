@@ -82,7 +82,7 @@ export function useDevice() {
       }
 
       if (!service) {
-        throw lastErr || new Error("Failed to retrieve GATT services from LOF TITAN.");
+        throw lastErr || new Error("Failed to retrieve GATT services from LOF ORIX.");
       }
 
       // 4. Retrieve characteristics

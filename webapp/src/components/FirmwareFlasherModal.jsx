@@ -147,7 +147,7 @@ export function FirmwareFlasherModal({ isOpen, onClose, onDisconnectCurrent }) {
       appendLog('[FLASHER] Firmware Flashed and Verified Successfully!');
 
       setFlashStatus('SUCCESS');
-      setStatusMessage('Firmware flashed successfully! Your LOF TITAN is ready.');
+      setStatusMessage('Firmware flashed successfully! Your LOF ORIX is ready.');
       setProgressPercent(100);
 
     } catch (err) {
@@ -170,7 +170,7 @@ export function FirmwareFlasherModal({ isOpen, onClose, onDisconnectCurrent }) {
             <div className="relative w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-full overflow-hidden shadow-lg border border-line-strong bg-white flex items-center justify-center">
               <img
                 src={cld('lof-titan/lof-normal', 192)}
-                alt="LOF TITAN"
+                alt="LOF ORIX"
                 decoding="async"
                 className="w-full h-full object-contain p-1"
                 onError={(e) => { e.target.src = asset('logo.webp'); }}
@@ -178,7 +178,7 @@ export function FirmwareFlasherModal({ isOpen, onClose, onDisconnectCurrent }) {
             </div>
             <div>
               <h2 className="text-lg sm:text-xl font-heading tracking-[-0.02em] font-bold text-heading flex flex-wrap items-center gap-2">
-                LOF TITAN Firmware Flasher
+                LOF ORIX Firmware Flasher
                 <span className="text-xs font-mono font-normal bg-purple-500/20 text-purple-600 px-2 py-0.5 rounded-full border border-purple-500/30">
                   ESP32-S3 N16R8
                 </span>

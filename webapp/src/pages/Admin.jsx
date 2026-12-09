@@ -427,7 +427,7 @@ export function Admin() {
           )}
 
           <Panel
-            title="Where LOF TITAN is being used"
+            title="Where LOF ORIX is being used"
             subtitle="Bubble size is distinct users, not events — one heavy user does not outweigh a real community"
             actions={
               <select

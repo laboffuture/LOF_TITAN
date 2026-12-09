@@ -1,4 +1,4 @@
-# LOF TITAN — AI Agent & Developer Guidelines (AGENTS.md)
+# LOF ORIX — AI Agent & Developer Guidelines (AGENTS.md)
 
 This file provides system context, hardware specifications, and development instructions for **Antigravity**, **Gemini**, and AI coding assistants working on this repository.
 
@@ -16,7 +16,7 @@ npm run dev
 * **Core Components:**
   * `webapp/src/App.jsx` — Main Dashboard, navigation, and Web Bluetooth device state.
   * `webapp/src/components/BlocklyIDE.jsx` — Visual Block Code Studio with custom blocks.
-  * `webapp/src/components/AIAssistantIDE.jsx` — LOF TITAN AI Studio with Gemini API code generation.
+  * `webapp/src/components/AIAssistantIDE.jsx` — LOF ORIX AI Studio with Gemini API code generation.
   * `webapp/src/components/SerialMonitorModal.jsx` — Standalone REPL Serial Monitor with Lunar White UI.
   * `webapp/src/components/FirmwareFlasherModal.jsx` — Web Serial ESP32-S3 firmware flashing tool.
   * `webapp/src/blockly/` — Custom blocks, generators, and lunar themes.
@@ -66,7 +66,7 @@ npm run dev
 
 3. **Standard Program Entry:**
    ```python
-   # ================= LOF TITAN MAIN =================
+   # ================= LOF ORIX MAIN =================
    import time
    from machine import Pin, PWM, ADC, I2C, SoftI2C, UART
    from supervisor.led_buzzer import hw

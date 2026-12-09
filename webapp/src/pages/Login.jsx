@@ -111,14 +111,14 @@ export function Login() {
           <div className="w-16 h-16 rounded-full overflow-hidden border border-line bg-white flex items-center justify-center shadow-glow">
             <img
               src={cld('lof-titan/lof-normal', 192)}
-              alt="LOF TITAN"
+              alt="LOF ORIX"
               decoding="async"
               className="w-full h-full object-contain p-1.5"
               onError={(e) => { e.target.src = asset('logo.webp'); }}
             />
           </div>
           <div>
-            <h1 className="font-heading font-extrabold text-2xl tracking-wider text-heading">LOF TITAN</h1>
+            <h1 className="font-heading font-extrabold text-2xl tracking-wider text-heading">LOF ORIX</h1>
             <p className="text-sm text-muted mt-0.5">
               Sign in to open your kits and the build tools.
             </p>
@@ -131,7 +131,7 @@ export function Login() {
             <p className="text-xs text-amber-600 leading-relaxed">
               <span className="font-bold">Preview build.</span> This copy has no
               server attached, so sign-in and the kit tools are unavailable. Browse
-              the catalogue here, or use the deployment connected to the LOF TITAN API.
+              the catalogue here, or use the deployment connected to the LOF ORIX API.
             </p>
           </div>
         )}

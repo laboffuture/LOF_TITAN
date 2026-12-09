@@ -1,5 +1,5 @@
 # ==============================================================================
-# LOF TITAN - 3-UV SENSOR INVISIBLE LINE PATROL ROVER WITH WEB CONTROLLER
+# LOF ORIX - 3-UV SENSOR INVISIBLE LINE PATROL ROVER WITH WEB CONTROLLER
 # Exact MicroPython Carbon Copy of invisible_linepatrol.ino
 # ------------------------------------------------------------------------------
 # Wi-Fi AP:    SSID: "ESP32S3_3UV_ROVER" | Password: "12345678"
@@ -20,7 +20,7 @@ from supervisor.led_buzzer import hw
 WIFI_SSID = "ESP32S3_3UV_ROVER"
 WIFI_PASS = "12345678"
 
-# ================= MOTOR PINOUT (LOF TITAN) =================
+# ================= MOTOR PINOUT (LOF ORIX) =================
 # Left Motor (M1)
 PIN_L_IN1 = 15
 PIN_L_IN2 = 16

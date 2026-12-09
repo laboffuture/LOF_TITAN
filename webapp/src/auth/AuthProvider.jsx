@@ -6,7 +6,7 @@ import { AVAILABLE_KIT_IDS } from './kits';
 import { EMBED_KIT, EMBED_ENTITLEMENTS } from '../lib/embed';
 
 /**
- * Auth backed by the LOF TITAN API.
+ * Auth backed by the LOF ORIX API.
  *
  * This is the ONLY module that knows where users come from. Guards, locked
  * states and routes read the context and are unaffected by what happens here -
@@ -28,7 +28,7 @@ export function AuthProvider({ children }) {
 
     // No API in a static preview - skip the request rather than firing one that
     // returns the host's 404 page and logs a misleading warning. Embedded in an
-    // LMS there is no LOF TITAN session to restore either.
+    // LMS there is no LOF ORIX session to restore either.
     if (PREVIEW_MODE || EMBED_KIT) {
       setLoading(false);
       return;

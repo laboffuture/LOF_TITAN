@@ -1,11 +1,11 @@
-# LOF TITAN — Kit Entitlement & Auth Design
+# LOF ORIX — Kit Entitlement & Auth Design
 
 **Date:** 2026-08-28
 **Status:** Approved, implementing testing-phase (mock) version
 
 ## Goal
 
-The LOF TITAN site is publicly browsable and open source. Kit *content* is paid:
+The LOF ORIX site is publicly browsable and open source. Kit *content* is paid:
 a customer who buys the Invisible Line Patrol kit can open that kit's lessons and
 code, while every other kit remains visible but locked. Payment happens in a
 separate CRM, integrated later.

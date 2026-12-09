@@ -149,7 +149,7 @@ function App() {
 
             <div className="absolute right-0 flex flex-col text-right xl:hidden">
               <span className="text-[10.5px] text-muted font-bold tracking-[0.12em] uppercase truncate max-w-[100px] sm:max-w-[150px]">
-                {device.deviceName || (device.connected ? 'TITAN' : 'Offline')}
+                {device.deviceName || (device.connected ? 'ORIX' : 'Offline')}
               </span>
               <StatusPill device={device} compact />
             </div>
@@ -162,7 +162,7 @@ function App() {
           <div className="flex flex-col xl:flex-row items-center gap-3 xl:gap-4 w-full xl:w-auto">
             <div className="hidden xl:flex flex-col text-right">
               <span className="text-[10.5px] text-muted font-bold tracking-[0.12em] uppercase">
-                {device.deviceName || (device.connected ? 'LOF TITAN' : 'Device Offline')}
+                {device.deviceName || (device.connected ? 'LOF ORIX' : 'Device Offline')}
               </span>
               <StatusPill device={device} />
             </div>
@@ -376,7 +376,7 @@ function App() {
       {device.uploadProgress !== null && (
         <div className="fixed inset-0 z-[200] lof-scrim flex items-center justify-center p-5">
           <div className="lof-modal-pop bg-panel p-6 rounded-lof-modal border-t-4 border-brand max-w-md w-full shadow-lof">
-            <h2 className="text-lg font-bold mb-1.5 text-heading">Uploading code to LOF TITAN</h2>
+            <h2 className="text-lg font-bold mb-1.5 text-heading">Uploading code to LOF ORIX</h2>
             <p className="text-[13px] text-muted mb-4">Keep the board connected until the upload finishes.</p>
             <div className="h-1.5 w-full bg-track rounded-full overflow-hidden">
               <div

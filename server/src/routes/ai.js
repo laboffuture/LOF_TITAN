@@ -28,7 +28,7 @@ const MAX_PROMPT_CHARS = 24000;
 const MAX_TURNS = 24;
 
 const ACK =
-  'Understood! I am the Official LOF TITAN AI Assistant with complete knowledge of all ' +
+  'Understood! I am the Official LOF ORIX AI Assistant with complete knowledge of all ' +
   'ESP32-S3 hardware pins, 4-channel motor drivers, OLED, buttons (39-42), sensors ' +
   '(S1-S5), and safe non-blocking PWM loops. I will generate clean, ready-to-run ' +
   'MicroPython code.';

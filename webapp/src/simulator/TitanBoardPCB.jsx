@@ -3,7 +3,7 @@ import { TitanOLEDCanvas } from './TitanOLEDCanvas';
 import { Volume2, ArrowUp, ArrowDown } from 'lucide-react';
 
 /**
- * Interactive LOF TITAN PCB Board Visual Digital Twin
+ * Interactive LOF ORIX PCB Board Visual Digital Twin
  * Features realistic rotating robotic wheels with dynamic variable-speed rotation,
  * large crisp text metrics for motors & sensors, tactile push buttons, glowing LEDs, and live OLED.
  */
@@ -73,7 +73,7 @@ export function TitanBoardPCB({ state, onButtonPress, onButtonRelease, onSensorC
             {/* Silkscreen Header */}
             <div className="text-center">
               <h2 className="text-sm sm:text-base font-black tracking-widest text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-                LOF TITAN
+                LOF ORIX
               </h2>
               <span className="text-[8px] sm:text-[9px] font-bold text-white/80 uppercase tracking-widest block -mt-0.5">
                 LAB OF FUTURE

@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 
 /**
- * Interactive Tinkercad-Style Sensor Controls Deck for LOF TITAN (Light Theme)
+ * Interactive Tinkercad-Style Sensor Controls Deck for LOF ORIX (Light Theme)
  * Sensor ports are dynamically enabled and selectable ONLY when the active program/code uses that sensor.
  */
 export function TitanSensorControls({ state, simulatorEngine }) {

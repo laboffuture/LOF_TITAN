@@ -25,7 +25,7 @@ import { TitanSensorControls } from './TitanSensorControls';
 import { titanSimulator } from './TitanSimulatorEngine';
 
 /**
- * Interactive LOF TITAN Hardware Simulator Modal
+ * Interactive LOF ORIX Hardware Simulator Modal
  * Premium Light Theme with Tinkercad-Style Sensor Controls, 
  * Real-Time Virtual Serial Console, Live PCB Digital Twin, and Interactive Code Editor.
  */
@@ -79,9 +79,9 @@ export function TitanSimulatorModal({ isOpen, onClose, workspace, pythonCode, so
     } else if (workspace && workspace.getAllBlocks(false).length > 0) {
       titanSimulator.runBlocklyWorkspace(workspace);
     } else {
-      titanSimulator.log(">>> Running default LOF TITAN test routine...");
+      titanSimulator.log(">>> Running default LOF ORIX test routine...");
       titanSimulator.initOLED();
-      titanSimulator.oledText("LOF TITAN", 16, 14, 2);
+      titanSimulator.oledText("LOF ORIX", 16, 14, 2);
       titanSimulator.oledText("SIMULATOR OK", 16, 36, 1);
       titanSimulator.setLed('47', 'ON');
       titanSimulator.setLed('48', 'ON');
@@ -173,7 +173,7 @@ export function TitanSimulatorModal({ isOpen, onClose, workspace, pythonCode, so
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-base sm:text-lg font-heading font-[750] text-slate-900 tracking-wide">
-                  LOF TITAN Virtual Lab
+                  LOF ORIX Virtual Lab
                 </h2>
                 <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase flex items-center gap-1.5 ${
                   titanSimulator.isRunning
@@ -287,7 +287,7 @@ export function TitanSimulatorModal({ isOpen, onClose, workspace, pythonCode, so
         {/* ================= BODY SPLIT: PCB (LEFT) + CONTROLS / LOGS (RIGHT) ================= */}
         <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
           
-          {/* LEFT: Virtual LOF TITAN PCB Digital Twin (7 Cols) */}
+          {/* LEFT: Virtual LOF ORIX PCB Digital Twin (7 Cols) */}
           <div className="lg:col-span-7 p-3 sm:p-6 overflow-y-auto flex items-center justify-center bg-slate-100/70 border-b lg:border-b-0 lg:border-r border-slate-200">
             <TitanBoardPCB
               state={state}
@@ -444,7 +444,7 @@ export function TitanSimulatorModal({ isOpen, onClose, workspace, pythonCode, so
                     <textarea
                       value={editableCode}
                       onChange={(e) => setEditableCode(e.target.value)}
-                      placeholder="# Write or edit MicroPython code here to simulate on LOF TITAN..."
+                      placeholder="# Write or edit MicroPython code here to simulate on LOF ORIX..."
                       className="w-full h-full p-3.5 font-mono text-xs text-slate-900 bg-transparent outline-none resize-none leading-relaxed selection:bg-blue-100 selection:text-blue-900"
                       spellCheck={false}
                       onKeyDown={(e) => {

@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "LOF TITAN auth and kit-entitlement API",
+  "description": "LOF ORIX auth and kit-entitlement API",
   "main": "src/index.js",
   "scripts": {
     "dev": "node --watch src/index.js",

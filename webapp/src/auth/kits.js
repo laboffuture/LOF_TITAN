@@ -1,5 +1,5 @@
 /**
- * Canonical registry of LOF TITAN kits.
+ * Canonical registry of LOF ORIX kits.
  *
  * This is the single source of truth for "which kits exist and can be owned".
  * Entitlements reference these ids, so anything not listed here cannot be sold

@@ -75,13 +75,13 @@ export function AIAssistantIDE({ isOpen, onClose, device, onUploadCode }) {
   const [messages, setMessages] = useState([
     {
       role: "assistant",
-      text: "**Welcome to LOF TITAN AI Code Studio!**\n\nI know your board inside out — ESP32-S3 pin mappings, the 4-channel motor driver, push buttons (GPIO 39-42), sensors S1-S5, ultrasonic, OLED and buzzer.\n\nTell me what you want your TITAN build to do and I'll write the MicroPython for it — or pick a starter prompt below."
+      text: "**Welcome to LOF ORIX AI Code Studio!**\n\nI know your board inside out — ESP32-S3 pin mappings, the 4-channel motor driver, push buttons (GPIO 39-42), sensors S1-S5, ultrasonic, OLED and buzzer.\n\nTell me what you want your ORIX build to do and I'll write the MicroPython for it — or pick a starter prompt below."
     }
   ]);
 
   const [inputPrompt, setInputPrompt] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [editorCode, setEditorCode] = useState(`# ================= LOF TITAN MAIN =================
+  const [editorCode, setEditorCode] = useState(`# ================= LOF ORIX MAIN =================
 import time
 from machine import Pin, PWM, ADC, I2C, SoftI2C, UART
 from supervisor.led_buzzer import hw
@@ -97,7 +97,7 @@ def _get_pwm(pin, freq=1000):
 
 def main():
     hw.play_startup_tone()
-    print("LOF TITAN AI Program Ready!")
+    print("LOF ORIX AI Program Ready!")
     while True:
         # Toggle Red and Green status LEDs
         Pin(47, Pin.OUT).value(1); Pin(48, Pin.OUT).value(0)
@@ -162,7 +162,7 @@ if __name__ == '__main__':
     // A static preview has no server, so there is no key to spend and nowhere to
     // send the prompt. Say so plainly instead of firing a request that comes back
     // as the host's 404 page and surfaces as a puzzling API error. Embedded in an
-    // LMS there is no LOF TITAN session yet, and the AI endpoint requires one -
+    // LMS there is no LOF ORIX session yet, and the AI endpoint requires one -
     // every request spends real money.
     if (PREVIEW_MODE || EMBED_KIT) {
       setMessages([
@@ -171,7 +171,7 @@ if __name__ == '__main__':
           role: "assistant",
           text: EMBED_KIT
             ? "AI Studio is not available inside the course page yet. Everything else here - the kit guide, Block Code Studio, the simulator, Serial Monitor and the Firmware Flasher - works now."
-            : "AI Studio is not available in this preview. It runs through the LOF TITAN server, which this static build has no connection to - everything else here works offline. Ask your instructor for access to the full platform to use it.",
+            : "AI Studio is not available in this preview. It runs through the LOF ORIX server, which this static build has no connection to - everything else here works offline. Ask your instructor for access to the full platform to use it.",
         },
       ]);
       return;
@@ -260,7 +260,7 @@ if __name__ == '__main__':
     e.target.value = '';
   };
 
-  const handleUploadToTitan = () => {
+  const handleUploadToOrix = () => {
     if (onUploadCode) {
       onUploadCode(editorCode);
     }
@@ -322,7 +322,7 @@ if __name__ == '__main__':
                 <div className="px-3.5 py-2 bg-[#111A2D] border-b border-slate-800 flex items-center justify-between gap-2 flex-wrap text-xs">
                   <span className="font-mono text-cyan-400 font-bold flex items-center gap-1.5">
                     <FileCode size={14} className="text-cyan-400" />
-                    <span>MicroPython Code (LOF TITAN)</span>
+                    <span>MicroPython Code (LOF ORIX)</span>
                   </span>
                   
                   <div className="flex items-center gap-1.5 flex-wrap">
@@ -358,10 +358,10 @@ if __name__ == '__main__':
                         if (onUploadCode) onUploadCode(p.content);
                       }}
                       className="lof-primary flex items-center gap-1.5 px-3 py-1 rounded-lg text-white text-[11px] font-bold shadow-md transition-all active:scale-95 cursor-pointer"
-                      title="Upload and run directly on LOF TITAN board"
+                      title="Upload and run directly on LOF ORIX board"
                     >
                       <Upload size={12} />
-                      <span>Run on TITAN</span>
+                      <span>Run on ORIX</span>
                     </button>
                   </div>
                 </div>
@@ -400,7 +400,7 @@ if __name__ == '__main__':
           
           {/* Top Row on Mobile (Logo & Close Button), Left Side on Desktop */}
           <div className="flex items-center justify-between w-full xl:w-auto h-14 sm:h-16 px-3 sm:px-5">
-            {/* Top Left: Logo & TITAN AI Brand */}
+            {/* Top Left: Logo & ORIX AI Brand */}
             <div className="flex items-center gap-2 sm:gap-3 shrink-0">
               {/* object-cover here, unlike the Serial Monitor badge: this source
                   is a wide 2752x1536 JPEG with the mark centred and no alpha, so
@@ -408,7 +408,7 @@ if __name__ == '__main__':
               <div className="relative w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-full overflow-hidden shadow-xs border border-slate-200 bg-white">
                 <img
                   src={cld('lof-titan/lof-gold', 192)}
-                  alt="LOF TITAN"
+                  alt="LOF ORIX"
                   decoding="async"
                   className="w-full h-full object-cover"
                   onError={(e) => { e.target.src = asset('logo.webp'); }}
@@ -416,7 +416,7 @@ if __name__ == '__main__':
               </div>
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <span className="font-heading font-extrabold text-lg tracking-wider text-slate-700">
-                  LOF TITAN
+                  LOF ORIX
                 </span>
               </div>
             </div>
@@ -493,7 +493,7 @@ if __name__ == '__main__':
             <button 
               onClick={() => device?.sendCommand ? device.sendCommand('RUN') : null}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500/20 border border-emerald-300 transition-all shadow-xs active:scale-95 shrink-0"
-              title="Execute active Python code on LOF TITAN"
+              title="Execute active Python code on LOF ORIX"
             >
               <Play size={13} className="fill-current text-emerald-500" />
               <span>Run</span>
@@ -513,7 +513,7 @@ if __name__ == '__main__':
             <button 
               onClick={() => device?.sendCommand ? device.sendCommand('RESET') : null}
               className="flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 border border-slate-200 transition-all active:scale-95 shrink-0"
-              title="Soft Reset TITAN"
+              title="Soft Reset ORIX"
             >
               <RotateCcw size={12} />
               <span className="hidden xl:inline">Reset</span>
@@ -547,14 +547,14 @@ if __name__ == '__main__':
               <span className="hidden xl:inline">Python</span>
             </button>
 
-            {/* Run on TITAN (Upload) Button */}
+            {/* Run on ORIX (Upload) Button */}
             <button 
-              onClick={handleUploadToTitan}
+              onClick={handleUploadToOrix}
               className="lof-primary flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold text-white shadow-md hover:shadow-lg transition-all active:scale-95 shrink-0"
-              title="Upload and execute active MicroPython code on LOF TITAN"
+              title="Upload and execute active MicroPython code on LOF ORIX"
             >
               <Upload size={13} />
-              <span>Run on TITAN</span>
+              <span>Run on ORIX</span>
             </button>
 
             {/* Close Button (Visible only on Desktop in toolbar) */}
@@ -605,7 +605,7 @@ if __name__ == '__main__':
                             of refetching a second derivative per message. */}
                         <img
                           src={cld('lof-titan/lof-gold', 192)}
-                          alt="LOF TITAN AI"
+                          alt="LOF ORIX AI"
                           decoding="async"
                           className="w-full h-full object-cover"
                           onError={(e) => { e.target.src = asset('logo.webp'); }}
@@ -660,7 +660,7 @@ if __name__ == '__main__':
                   <div className="w-6 h-6 rounded-full bg-amber-100 border border-amber-300 flex items-center justify-center">
                     <Sparkles size={13} className="text-amber-600 animate-spin" />
                   </div>
-                  <span>LOF TITAN AI is generating custom MicroPython robotics code...</span>
+                  <span>LOF ORIX AI is generating custom MicroPython robotics code...</span>
                 </div>
               )}
 
@@ -721,7 +721,7 @@ if __name__ == '__main__':
                 <div className="px-4 py-2 bg-[#111A2D] border-b border-slate-800 flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <Terminal size={15} className="text-emerald-400" />
-                    <span className="text-xs font-bold text-slate-200">TITAN Serial REPL Monitor</span>
+                    <span className="text-xs font-bold text-slate-200">ORIX Serial REPL Monitor</span>
                     <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase ${
                       device?.status === 'CONNECTED_IDLE' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-300'
                     }`}>
@@ -760,7 +760,7 @@ if __name__ == '__main__':
                 {/* Console Output */}
                 <div className="flex-1 p-3 overflow-y-auto font-mono text-xs text-emerald-400 selection:bg-emerald-500/30" ref={consoleBottomRef}>
                   {!device?.consoleOutput ? (
-                    <div className="text-slate-500 italic">Waiting for REPL serial output from LOF TITAN...</div>
+                    <div className="text-slate-500 italic">Waiting for REPL serial output from LOF ORIX...</div>
                   ) : (
                     <pre className="whitespace-pre-wrap break-all leading-relaxed">{device.consoleOutput}</pre>
                   )}
@@ -772,7 +772,7 @@ if __name__ == '__main__':
                     type="text"
                     value={serialInput}
                     onChange={(e) => setSerialInput(e.target.value)}
-                    placeholder="Send command to TITAN REPL..."
+                    placeholder="Send command to ORIX REPL..."
                     className="flex-1 bg-[#0A1120] text-slate-100 text-xs px-3 py-1.5 rounded-lg border border-slate-700/60 focus:outline-none focus:border-emerald-500 font-mono"
                   />
                   <button
@@ -835,14 +835,14 @@ if __name__ == '__main__':
                 />
               </div>
 
-              {/* Drawer Footer: Upload & Run on TITAN */}
+              {/* Drawer Footer: Upload & Run on ORIX */}
               <div className="p-3 border-t border-slate-800 bg-slate-900/95 flex gap-2">
                 <button
-                  onClick={handleUploadToTitan}
+                  onClick={handleUploadToOrix}
                   className="lof-primary border flex-1 py-2 rounded-lg text-white text-xs font-bold transition-all flex items-center justify-center gap-2 active:scale-95"
                 >
                   <Upload size={14} />
-                  <span>Run on TITAN</span>
+                  <span>Run on ORIX</span>
                 </button>
               </div>
 

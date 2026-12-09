@@ -66,7 +66,7 @@ const port = Number(process.env.PORT) || 4000;
 connectDb()
   .then(() => {
     const server = app.listen(port, () => {
-      console.log(`[API] LOF TITAN API listening on http://localhost:${port}`);
+      console.log(`[API] LOF ORIX API listening on http://localhost:${port}`);
       console.log(`[API] CORS origin: ${process.env.CORS_ORIGIN || 'http://localhost:5173'}`);
     });
 
