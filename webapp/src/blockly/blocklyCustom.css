@@ -267,3 +267,29 @@
 
 
 
+
+/* Comment bubbles and text-input bubbles are plain <textarea> elements that
+   Blockly drops inside the SVG. Blockly gives them a background
+   (--commentFillColour, a pale yellow it keeps in every theme) but never a
+   text colour, and Tailwind's preflight sets `color: inherit` on every
+   textarea - so the text took the app's ink instead. In dark mode that is
+   rgb(228 234 246), near-white on pale yellow, which made a comment look
+   blank. The note is light in both themes, so pin the text dark in both.
+
+   Deliberately not scoped to .lunar-blockly-wrapper: the component labs
+   mount their canvas without that wrapper, and their comments need this
+   too. The blockly* classes only exist inside a workspace as it is. */
+.blocklyComment .blocklyTextarea,
+.blocklyTextInputBubble .blocklyTextarea,
+.blocklyCommentTextarea {
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a;
+  caret-color: #0f172a;
+}
+
+.blocklyComment .blocklyTextarea::placeholder,
+.blocklyTextInputBubble .blocklyTextarea::placeholder {
+  color: #64748b;
+  -webkit-text-fill-color: #64748b;
+  opacity: 1;
+}
