@@ -4,20 +4,44 @@
   position: relative;
   width: 100%;
   height: 100%;
-  background: #F8FAFC;
+  /* Theme token, not a literal: Blockly paints the workspace rect with the
+     grid pattern, which is transparent between its lines, so this surface
+     is what actually shows through. --c-canvas is the same #F5F7FB/#0A1120
+     pair the Blockly theme declares as workspaceBackgroundColour. */
+  background: rgb(var(--c-canvas));
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   user-select: none;
 }
 
-/* Blockly Workspace SVG Background & Grid */
+/* Blockly Workspace SVG Background & Grid
+
+   Blockly only subscribes the background rect to the theme's
+   workspaceBackgroundColour when there is NO grid:
+
+     class === 'blocklyMainBackground' && this.grid
+       ? background.style.fill = 'var(--blocklyGridPattern)'
+       : themeManager.subscribe(background, 'workspaceBackgroundColour', 'fill')
+
+   Both canvases configure a grid, so that rect is permanently filled with
+   the pattern and the dark theme's #0A1120 never reaches it. What shows
+   between the grid lines is this SVG's own background-color - which Blockly
+   does keep themed, but which a hardcoded `#F8FAFC !important` here was
+   overriding in both themes. Token, so it follows data-theme. */
 .lunar-blockly-wrapper .blocklySvg {
-  background-color: #F8FAFC !important;
+  background-color: rgb(var(--c-canvas)) !important;
 }
 
-.lunar-blockly-wrapper .blocklyMainWorkspace .blocklyGridPattern line,
-.lunar-blockly-wrapper .blocklyMainWorkspace .blocklyGridPattern circle {
-  stroke: #CBD5E1 !important;
-  fill: #CBD5E1 !important;
+/* Grid dots. Attribute selector, not .blocklyGridPattern: Blockly gives the
+   <pattern> an id ('blocklyGridPattern' + a numeric suffix) and no class at
+   all, so the class form this replaced matched nothing and the dots were
+   really being painted by the inline stroke from the inject grid option. The
+   pattern also sits in the SVG's <defs>, outside .blocklyMainWorkspace, so
+   that ancestor is gone too. --c-faint is #A0A8BA light, within a shade of
+   the #8A94AB that was effectively in use, and a muted #5D6A86 in dark. */
+.lunar-blockly-wrapper [id^='blocklyGridPattern'] line,
+.lunar-blockly-wrapper [id^='blocklyGridPattern'] circle {
+  stroke: rgb(var(--c-faint)) !important;
+  fill: rgb(var(--c-faint)) !important;
 }
 
 /* 3D Soft Embossed Glass / Claymorphic Block Appearance */
