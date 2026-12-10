@@ -34,12 +34,14 @@ function ensureBlockly() {
   registered = true;
 }
 
-export function LabBlockCanvas({ program, onCodeChange, className = '' }) {
+export function LabBlockCanvas({ program, onCodeChange, onProgramChange, className = '' }) {
   const hostRef = useRef(null);
-  // Held in a ref so a new callback identity does not tear down the workspace
+  // Held in refs so a new callback identity does not tear down the workspace
   // and throw away whatever the student has just dragged.
   const onCodeChangeRef = useRef(onCodeChange);
   onCodeChangeRef.current = onCodeChange;
+  const onProgramChangeRef = useRef(onProgramChange);
+  onProgramChangeRef.current = onProgramChange;
 
   useEffect(() => {
     ensureBlockly();
@@ -82,6 +84,15 @@ export function LabBlockCanvas({ program, onCodeChange, className = '' }) {
         onCodeChangeRef.current?.(generateTitanWorkspaceCode(workspace));
       } catch {
         // A generator error should not take the canvas down with it.
+      }
+      try {
+        // The blocks themselves, not the Python they generate. Only a
+        // serialized workspace can be loaded back into a Blockly canvas, and
+        // that is what 'Open in Full Block Studio' carries across - so what
+        // the student has dragged here travels with it, not just the seed.
+        onProgramChangeRef.current?.(Blockly.serialization.workspaces.save(workspace));
+      } catch {
+        // Likewise: a serialization failure must not take the canvas down.
       }
     };
     emit();

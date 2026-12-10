@@ -54,11 +54,18 @@ function initBlockly() {
   }
 }
 
-export function BlocklyIDE({ isOpen, onClose, device, onUploadCode }) {
+export function BlocklyIDE({ isOpen, onClose, device, onUploadCode, importProgram }) {
   const blocklyDivRef = useRef(null);
   const workspaceRef = useRef(null);
   const consoleBottomRef = useRef(null);
   const fileInputRef = useRef(null);
+  // A lab's blocks, handed over by 'Open in Full Block Studio'. Held in a ref
+  // and cleared once used: this is a one-time import, and re-running it on a
+  // re-render would discard whatever the student had dragged since.
+  const importProgramRef = useRef(importProgram);
+  // True once a lab import has displaced a saved project, so the student is
+  // told their own work is still there and can be brought back.
+  const [displacedOwnProject, setDisplacedOwnProject] = useState(false);
 
   const [pythonCode, setPythonCode] = useState('');
   const [showPythonDrawer, setShowPythonDrawer] = useState(false);
@@ -167,7 +174,28 @@ export function BlocklyIDE({ isOpen, onClose, device, onUploadCode }) {
       // Load saved workspace from localStorage or default initial blocks
       const savedWorkspaceStr = localStorage.getItem("titan_auto_workspace");
       let loaded = false;
-      if (savedWorkspaceStr) {
+
+      // A lab handoff outranks the autosave: these are the blocks the student
+      // just asked to open here. The autosave is their own project though, and
+      // updateCode below will overwrite it the moment anything changes, so take
+      // a copy first - that copy is what the restore bar puts back.
+      const handoff = importProgramRef.current;
+      importProgramRef.current = null;
+      if (handoff) {
+        try {
+          if (savedWorkspaceStr) {
+            localStorage.setItem("titan_workspace_before_lab", savedWorkspaceStr);
+            setDisplacedOwnProject(true);
+          }
+          Blockly.serialization.workspaces.load(handoff, workspace);
+          loaded = true;
+        } catch (err) {
+          console.warn("Lab block handoff could not be loaded:", err);
+          setDisplacedOwnProject(false);
+        }
+      }
+
+      if (!loaded && savedWorkspaceStr) {
         try {
           const parsed = JSON.parse(savedWorkspaceStr);
           Blockly.serialization.workspaces.load(parsed, workspace);
@@ -446,6 +474,27 @@ export function BlocklyIDE({ isOpen, onClose, device, onUploadCode }) {
       clearTimeout(t3);
     };
   }, [showPythonDrawer, showSerialMonitor]);
+
+  // Put the student's own project back after a lab import displaced it. The
+  // copy was taken before the lab blocks were loaded; clearing first because
+  // the canvas is not empty by this point.
+  const restoreOwnProject = () => {
+    const workspace = workspaceRef.current;
+    const saved = localStorage.getItem("titan_workspace_before_lab");
+    if (!workspace || !saved) {
+      setDisplacedOwnProject(false);
+      return;
+    }
+    try {
+      workspace.clear();
+      Blockly.serialization.workspaces.load(JSON.parse(saved), workspace);
+      // The change listener re-saves it to titan_auto_workspace, so the
+      // autosave is repaired as well as the canvas.
+      setDisplacedOwnProject(false);
+    } catch (err) {
+      console.warn("Could not restore the previous workspace:", err);
+    }
+  };
 
   // Handle Category Selection with toggle (click to open, click again to close)
   const handleCategoryClick = (cat) => {
@@ -868,6 +917,33 @@ export function BlocklyIDE({ isOpen, onClose, device, onUploadCode }) {
             {/* Center Blockly Workspace */}
             <div className="flex-1 relative lunar-blockly-wrapper">
               <div ref={blocklyDivRef} className="absolute inset-0" />
+
+              {/* A lab's blocks have replaced what was saved here. Floated over
+                  the canvas rather than placed above it so it costs the
+                  workspace no height, and offers the way back: the import is
+                  otherwise a silent, unundoable overwrite of a student's own
+                  project. */}
+              {displacedOwnProject && (
+                <div className="absolute top-3 left-1/2 -translate-x-1/2 z-30 max-w-[calc(100%-1.5rem)] flex items-center gap-3 pl-4 pr-2.5 py-2.5 rounded-xl bg-panel border border-line shadow-lg animate-fade-in">
+                  <span className="text-xs sm:text-sm font-semibold text-ink">
+                    Opened the lab&rsquo;s blocks. Your own project is saved.
+                  </span>
+                  <button
+                    onClick={restoreOwnProject}
+                    className="shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-brand hover:bg-brand-700 transition-colors cursor-pointer flex items-center gap-1.5 active:scale-95"
+                  >
+                    <RotateCcw size={13} />
+                    <span className="whitespace-nowrap">Restore mine</span>
+                  </button>
+                  <button
+                    onClick={() => setDisplacedOwnProject(false)}
+                    aria-label="Dismiss"
+                    className="shrink-0 p-1.5 rounded-lg text-muted hover:text-ink hover:bg-subtle transition-colors cursor-pointer"
+                  >
+                    <X size={14} />
+                  </button>
+                </div>
+              )}
             </div>
 
             {/* Integrated Serial Monitor Bottom Panel */}

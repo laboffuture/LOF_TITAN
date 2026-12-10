@@ -31,7 +31,12 @@ export function KitDetail() {
       // Embedded, the kit IS the page - closing it would only lead back here.
       onClose={EMBED_KIT ? null : close}
       onUploadCode={(codeToUpload) => device.runUpload(codeToUpload || project.code)}
-      onOpenBlockCode={() => navigate('/code')}
+      // A lab hands its blocks across in router state, so Block Studio opens
+      // on the experiment the student was just working in. Plain navigation
+      // when there is nothing to carry.
+      onOpenBlockCode={(importProgram) =>
+        navigate('/code', importProgram ? { state: { importProgram } } : undefined)
+      }
       onOpenSerialMonitor={() => navigate('/monitor')}
       device={device}
     />

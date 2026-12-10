@@ -96,6 +96,10 @@ export function ProjectStoreDetailModal({
   // mounts and reports, which is why activeCode only prefers it when the lab
   // actually has a block program to start from.
   const [blockCode, setBlockCode] = useState('');
+  // The same canvas as blockCode above, serialized rather than generated:
+  // what 'Open in Full Block Studio' hands to the full IDE. The Python is no
+  // use for that - Blockly can only reload a workspace from its own JSON.
+  const [labWorkspace, setLabWorkspace] = useState(null);
   const [experimentTab, setExperimentTab] = useState('blocks'); // 'blocks' | 'code'
   const [motorSpeed, setMotorSpeed] = useState(75);
   const [motorDirection, setMotorDirection] = useState('FORWARD');
@@ -1099,6 +1103,7 @@ while True:
                     <LabBlockCanvas
                       program={blockProgram}
                       onCodeChange={setBlockCode}
+                      onProgramChange={setLabWorkspace}
                       className="h-[clamp(360px,52vh,620px)] rounded-xl border-2 border-slate-200/90 shadow-sm overflow-hidden"
                     />
                   </div>
@@ -1150,7 +1155,17 @@ while True:
                     // first was what made Back land on the bare kit page:
                     // leaving it set means the entry we return to still names
                     // this lab, so Back reopens it where it was left.
-                    onClick={() => onOpenBlockCode?.()}
+                    onClick={() => {
+                      // Hand the lab's blocks over so the full studio opens on
+                      // this program rather than on the student's last project.
+                      // An empty canvas is deliberately not handed over: the
+                      // studio autosaves, so importing nothing would wipe their
+                      // saved project instead of replacing it.
+                      const carried = labWorkspace?.blocks?.blocks?.length
+                        ? labWorkspace
+                        : null;
+                      onOpenBlockCode?.(carried);
+                    }}
                     className="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 shadow-2xs transition-all flex items-center gap-2 cursor-pointer active:scale-95"
                   >
                     <Code size={15} className="text-indigo-600" />
