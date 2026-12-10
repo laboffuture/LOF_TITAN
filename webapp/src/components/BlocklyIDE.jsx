@@ -198,8 +198,14 @@ export function BlocklyIDE({ isOpen, onClose, device, onUploadCode, importProgra
       if (!loaded && savedWorkspaceStr) {
         try {
           const parsed = JSON.parse(savedWorkspaceStr);
-          Blockly.serialization.workspaces.load(parsed, workspace);
-          loaded = true;
+          // A save with no blocks in it is not a project. Deleting the last
+          // block autosaves `{}`, and counting that as "has code" left the
+          // canvas blank on every refresh from then on, with no way back to
+          // the starter program - so fall through to it instead.
+          if (parsed?.blocks?.blocks?.length) {
+            Blockly.serialization.workspaces.load(parsed, workspace);
+            loaded = true;
+          }
         } catch (e) {}
       }
 
