@@ -106,6 +106,18 @@ export function LabBlockCanvas({ program, onCodeChange, onProgramChange, classNa
     const observer = new ResizeObserver(resize);
     observer.observe(host);
 
+    // Follow the app's light/dark switch, the same way Block Studio does.
+    // currentBlocklyTheme() above is read once at inject, so without this a
+    // lab kept whatever theme was active when it opened - a canvas left dark
+    // on a light page if the student switched while the lab was up.
+    const themeObserver = new MutationObserver(() => {
+      workspace.setTheme(currentBlocklyTheme());
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+
     // Scale the seeded program to the panel so the whole thing is visible
     // without scrolling. It waits for the same settle as the resize above:
     // zoomToFit measures the viewport, and before the panel has reached its
@@ -125,6 +137,7 @@ export function LabBlockCanvas({ program, onCodeChange, onProgramChange, classNa
     return () => {
       clearTimeout(settle);
       observer.disconnect();
+      themeObserver.disconnect();
       workspace.dispose();
     };
   }, [program]);
