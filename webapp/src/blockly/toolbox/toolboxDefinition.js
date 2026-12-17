@@ -3,7 +3,7 @@ export const toolboxDefinition = {
   contents: [
     {
       kind: "category",
-      name: "LOF ORIX",
+      name: "LOF TITAN",
       colour: "#38bdf8",
       customId: "titan",
       contents: [

@@ -16,11 +16,11 @@ export const projects = [
     // a generic equivalent rather than showing another kit's wording.
     codeFilename: 'invisible_line_follower.py',
     assemblyTitle: '4-Bar Linkage Mechanical Assembly',
-    outroCopy: 'Connect your LOF ORIX board via Web Bluetooth, upload the firmware code, or customize the 8-leg walking algorithm in Block Code Studio!',
+    outroCopy: 'Connect your LOF TITAN board via Web Bluetooth, upload the firmware code, or customize the 8-leg walking algorithm in Block Code Studio!',
     specs: [
       { label: 'SENSORS', value: '3x UV Photodiodes' },
       { label: 'LOCOMOTION', value: '8-Leg 4-Bar Link' },
-      { label: 'MCU', value: 'ESP32-S3 ORIX' },
+      { label: 'MCU', value: 'ESP32-S3 TITAN' },
     ],
     description: 'Going to build Invisible Line Patrol rover that detects UV light and follows it. It does not have wheels—it walks with a 4-bar linkage mechanism with a total of 8 mechanical legs.',
     
@@ -35,7 +35,7 @@ export const projects = [
         'Always place the robot on a flat, non-slip floor or test track during calibration.'
       ],
       electronics: [
-        'Never short-circuit battery power leads or motor terminals. Use the dedicated battery port on LOF ORIX.',
+        'Never short-circuit battery power leads or motor terminals. Use the dedicated battery port on LOF TITAN.',
         'Double-check sensor wiring polarity (GND, VCC, Signal) for S1 (GPIO 2), S2 (GPIO 1), and S3 (GPIO 3) before powering on.',
         'UV Light Safety: Do not look directly into high-intensity UV lamps or shine UV light into eyes. Always direct UV pens downwards onto the track.'
       ]
@@ -45,7 +45,7 @@ export const projects = [
     requirements: [
       { name: 'UV Photodiode Sensors', qty: '3 Units', desc: 'Analog UV spectrum photodiodes connected to S1 (GPIO 2), S2 (GPIO 1), and S3 (GPIO 3)', icon: 'Sun' },
       { name: 'High-Torque DC Geared Motors', qty: '2 Units', desc: 'Dual H-bridge drive channels M1 (Left) & M2 (Right) for driving 8 walking legs', icon: 'Cpu' },
-      { name: 'LOF ORIX ESP32-S3 Board', qty: '1 Unit', desc: 'Dual-core MCU with built-in Web Bluetooth supervisor & motor controllers', icon: 'CircuitBoard' },
+      { name: 'LOF TITAN ESP32-S3 Board', qty: '1 Unit', desc: 'Dual-core MCU with built-in Web Bluetooth supervisor & motor controllers', icon: 'CircuitBoard' },
       { name: '4-Bar Linkage Walking Chassis', qty: '1 Kit', desc: 'Precision mechanical crank system driving 4 left legs and 4 right legs', icon: 'Footprints' },
       { name: 'Rechargeable Battery Pack', qty: '1 Pack', desc: 'High-current 2S Li-ion / LiPo battery power supply for rover mobility', icon: 'BatteryCharging' },
       { name: 'Ultraviolet (UV) Light Pen / Lamp', qty: '1 Unit', desc: 'UV source to draw invisible paths or guide the robot live in real time', icon: 'Zap' }
@@ -63,7 +63,7 @@ export const projects = [
         experiment: {
           title: 'Live UV Sensor Calibration Experiment',
           instruction: '1. Connect the UV sensor to port S1 (GPIO 2).\n2. Upload the test script below.\n3. Open the Serial Monitor.\n4. Shine a UV light pen onto the sensor vs. normal room light and observe how readings jump from ~150 to ~3800 ADC units!',
-          testCode: `# ================= LOF ORIX UV SENSOR TEST =================
+          testCode: `# ================= LOF TITAN UV SENSOR TEST =================
 import time
 from machine import Pin, ADC
 from supervisor.led_buzzer import hw
@@ -73,7 +73,7 @@ uv_left   = ADC(Pin(2), atten=ADC.ATTN_11DB)
 uv_center = ADC(Pin(1), atten=ADC.ATTN_11DB)
 uv_right  = ADC(Pin(3), atten=ADC.ATTN_11DB)
 
-print("--- LOF ORIX UV SENSOR EXPERIMENT ---")
+print("--- LOF TITAN UV SENSOR EXPERIMENT ---")
 print("Shine UV light on sensors to see real-time ADC response!")
 hw.play_startup_tone()
 
@@ -92,12 +92,12 @@ while True:
         name: 'Dual DC Motors & 4-Bar Walking Kinematics',
         image: 'v1789103891/lof-titan/invisible-line/dc-motor',
         whatIsIt: 'DC geared motors convert electrical energy into mechanical rotational torque. Instead of circular wheels, the output shafts drive 4-bar linkage cranks that mimic quadruped biological walking strides with 8 legs.',
-        howItWorks: 'LOF ORIX controls motor speed with PWM (Pulse Width Modulation) and direction with dual H-bridge driver outputs (M1: GPIO 15/16, M2: GPIO 13/14). Differential steering allows the robot to turn by running one motor faster than the other.',
+        howItWorks: 'LOF TITAN controls motor speed with PWM (Pulse Width Modulation) and direction with dual H-bridge driver outputs (M1: GPIO 15/16, M2: GPIO 13/14). Differential steering allows the robot to turn by running one motor faster than the other.',
         pinMapping: 'Left Motor M1: GPIO 15, 16 | Right Motor M2: GPIO 13, 14',
         experiment: {
           title: 'Motor Speed & Direction Kinematics Lab',
           instruction: 'Modify the motor speed blocks below (0% to 100%) and direction (Forward vs Backward) to test how the 4-bar walking legs oscillate and propel the robot forward and pivot-turn!',
-          testCode: `# ================= LOF ORIX MOTOR KINEMATICS TEST =================
+          testCode: `# ================= LOF TITAN MOTOR KINEMATICS TEST =================
 import time
 from machine import Pin, PWM
 from supervisor.led_buzzer import hw
@@ -153,7 +153,7 @@ print("Kinematics Test Complete.")
       { step: 1, title: 'Assemble 4-Bar Walking Linkage', desc: 'Connect the primary drive cranks to the 4 mechanical leg linkages on the left side and 4 on the right side using M3 pivot pins.' },
       { step: 2, title: 'Install Dual DC Geared Motors', desc: 'Mount motor M1 into the left chassis bracket and motor M2 into the right bracket. Ensure gear meshing is smooth.' },
       { step: 3, title: 'Mount 3x UV Sensor Array', desc: 'Secure S1 (Left), S2 (Center), and S3 (Right) on the forward sensor bracket angled 45 degrees towards the floor.' },
-      { step: 4, title: 'Connect to LOF ORIX Controller', desc: 'Plug S1 to GPIO 2, S2 to GPIO 1, S3 to GPIO 3, M1 to pins 15/16, M2 to pins 13/14, and connect the battery power harness.' }
+      { step: 4, title: 'Connect to LOF TITAN Controller', desc: 'Plug S1 to GPIO 2, S2 to GPIO 1, S3 to GPIO 3, M1 to pins 15/16, M2 to pins 13/14, and connect the battery power harness.' }
     ],
 
     // 7. Built-in Coding Challenges
@@ -664,11 +664,11 @@ if __name__ == '__main__':
     tagline: 'Intelligent Surrounding Scanner & Autonomous Heat Seeking Rover',
     codeFilename: 'heat_seek_rover.py',
     assemblyTitle: 'Rover Chassis & Sensor Assembly',
-    outroCopy: 'Connect your LOF ORIX board via Web Bluetooth, upload the firmware code, or customize the flame-seeking and obstacle-avoidance logic in Block Code Studio!',
+    outroCopy: 'Connect your LOF TITAN board via Web Bluetooth, upload the firmware code, or customize the flame-seeking and obstacle-avoidance logic in Block Code Studio!',
     specs: [
       { label: 'SENSORS', value: '2x IR Flame Sensors' },
       { label: 'SCANNER', value: 'Ultrasonic Ranging' },
-      { label: 'MCU', value: 'ESP32-S3 ORIX' },
+      { label: 'MCU', value: 'ESP32-S3 TITAN' },
     ],
     description: 'Build an intelligent Heat Seek Rover equipped with dual IR flame sensors and ultrasonic obstacle scanning. It senses thermal IR signatures in real time, alerts with audio telemetry, and navigates towards or away from heat sources.',
 
@@ -682,7 +682,7 @@ if __name__ == '__main__':
       electronics: [
         'Double-check sensor wiring polarities (GND, VCC, Signal) for S1 (GPIO 2 - Left Flame) and S2 (GPIO 1 - Right Flame).',
         'Never short-circuit battery leads or motor drive channels M1 (GPIO 15/16) and M2 (GPIO 13/14).',
-        'Always switch off LOF ORIX board power before connecting or re-arranging sensor wiring headers.'
+        'Always switch off LOF TITAN board power before connecting or re-arranging sensor wiring headers.'
       ]
     },
 
@@ -691,7 +691,7 @@ if __name__ == '__main__':
       { name: 'IR Flame Sensor Array', qty: '2 Units', desc: 'Analog IR phototransistors connected to S1 (GPIO 2 - Left) and S2 (GPIO 1 - Right)', icon: 'Flame' },
       { name: 'Ultrasonic Distance Scanner', qty: '1 Unit', desc: 'Distance sensor connected to Trig (GPIO 6) and Echo (GPIO 19) for obstacle avoidance', icon: 'Radar' },
       { name: 'High-Torque DC Geared Motors', qty: '2 Units', desc: 'Dual H-bridge drive channels M1 (Left) & M2 (Right) for differential steering', icon: 'Cpu' },
-      { name: 'LOF ORIX ESP32-S3 Board', qty: '1 Unit', desc: 'Dual-core MCU with built-in Web Bluetooth supervisor & motor controllers', icon: 'CircuitBoard' },
+      { name: 'LOF TITAN ESP32-S3 Board', qty: '1 Unit', desc: 'Dual-core MCU with built-in Web Bluetooth supervisor & motor controllers', icon: 'CircuitBoard' },
       { name: 'Piezo Alarm Buzzer', qty: '1 Unit', desc: 'Acoustic telemetry alarm on GPIO 20 sounding on flame detection', icon: 'Volume2' },
       { name: 'Rechargeable Battery Pack', qty: '1 Pack', desc: 'High-current 2S Li-ion battery power supply for rover mobility', icon: 'BatteryCharging' }
     ],
@@ -708,7 +708,7 @@ if __name__ == '__main__':
         experiment: {
           title: 'Live Flame & Heat Scanner Lab',
           instruction: '1. Connect Left Flame to S1 (GPIO 2) and Right Flame to S2 (GPIO 1).\n2. Upload test code below.\n3. Bring an IR heat/light source near the sensors to monitor real-time values in Serial Monitor!',
-          testCode: `# ================= LOF ORIX FLAME SENSOR TEST =================
+          testCode: `# ================= LOF TITAN FLAME SENSOR TEST =================
 import time
 from machine import Pin, ADC
 from supervisor.led_buzzer import hw
@@ -716,7 +716,7 @@ from supervisor.led_buzzer import hw
 flame_left = ADC(Pin(2), atten=ADC.ATTN_11DB)
 flame_right = ADC(Pin(1), atten=ADC.ATTN_11DB)
 
-print("--- LOF ORIX HEAT SEEKER LAB ---")
+print("--- LOF TITAN HEAT SEEKER LAB ---")
 hw.play_startup_tone()
 
 while True:
@@ -737,7 +737,7 @@ while True:
         experiment: {
           title: 'Sonar Obstacle Detection Lab',
           instruction: 'Test distance readings in cm to verify obstacle avoidance clearance before driving.',
-          testCode: `# ================= LOF ORIX SONAR LAB =================
+          testCode: `# ================= LOF TITAN SONAR LAB =================
 import time
 from machine import Pin, time_pulse_us
 
@@ -766,7 +766,7 @@ while True:
       { step: 1, title: 'Assemble Rover Chassis & Motors', desc: 'Attach M1 (Left) and M2 (Right) motors into the heavy-duty rover frame and attach rubber traction wheels.' },
       { step: 2, title: 'Mount Dual IR Flame Sensor Module', desc: 'Secure S1 (Left Flame) and S2 (Right Flame) to the front sensor bracket facing forward.' },
       { step: 3, title: 'Install Ultrasonic Scanner & Buzzer', desc: 'Mount ultrasonic sensor (Trig GPIO 6 / Echo GPIO 19) facing forward and verify piezo alarm wiring on GPIO 20.' },
-      { step: 4, title: 'Connect LOF ORIX & Power Up', desc: 'Connect sensor headers, motor leads (M1: 15/16, M2: 13/14), plug in battery harness, and launch program.' }
+      { step: 4, title: 'Connect LOF TITAN & Power Up', desc: 'Connect sensor headers, motor leads (M1: 15/16, M2: 13/14), plug in battery harness, and launch program.' }
     ],
 
     // Challenges
@@ -1239,10 +1239,10 @@ while True:
     tagline: 'Optical Pulse Sensing & Dynamic Heartbeat Synthesizer Bot',
     codeFilename: 'heartbeat_dj_bot.py',
     assemblyTitle: 'DJ Bot Frame & Sensor Assembly',
-    outroCopy: 'Connect your LOF ORIX board via Web Bluetooth, upload the firmware code, or remix the beat-synthesis logic in Block Code Studio!',
+    outroCopy: 'Connect your LOF TITAN board via Web Bluetooth, upload the firmware code, or remix the beat-synthesis logic in Block Code Studio!',
     specs: [
       { label: 'SENSORS', value: 'MAX30102 Heartbeat Sensor' },
-      { label: 'MCU', value: 'ESP32-S3 ORIX' },
+      { label: 'MCU', value: 'ESP32-S3 TITAN' },
     ],
     description: 'Requires finger detection using a pulse sensor and timer-based mode switching, with the OLED showing expressions and the DFPlayer playing different sounds based on changing conditions.',
 
@@ -1268,7 +1268,7 @@ while True:
       { name: 'Piezo Audio Synthesizer', qty: '1 Unit', desc: 'PWM acoustic tone generator connected to GPIO 20 for DJ beat synthesis', icon: 'Music' },
       { name: 'Dual Status LED Light Ring', qty: '1 Unit', desc: 'BPM indicator lights connected to GPIO 47 (Red) and GPIO 48 (Green)', icon: 'Activity' },
       { name: 'High-Torque DC Geared Motors', qty: '2 Units', desc: 'Dual H-bridge drive channels M1 & M2 for pulse-synchronized DJ dancing', icon: 'Cpu' },
-      { name: 'LOF ORIX ESP32-S3 Board', qty: '1 Unit', desc: 'Dual-core MCU with built-in Web Bluetooth supervisor & motor controllers', icon: 'CircuitBoard' },
+      { name: 'LOF TITAN ESP32-S3 Board', qty: '1 Unit', desc: 'Dual-core MCU with built-in Web Bluetooth supervisor & motor controllers', icon: 'CircuitBoard' },
       { name: 'Rechargeable Battery Pack', qty: '1 Pack', desc: 'High-current battery power supply for mobile DJ bot performances', icon: 'BatteryCharging' }
     ],
 
@@ -1317,7 +1317,7 @@ while True:
       { step: 1, title: 'Assemble DJ Bot Body Frame', desc: 'Mount M1 and M2 dance motors into the DJ bot base and attach neon DJ wheels.' },
       { step: 2, title: 'Install MAX30102 Optical Pulse Sensor', desc: 'Secure pulse sensor module onto the top optical touch pad (SDA GPIO 7 / SCL GPIO 8).' },
       { step: 3, title: 'Attach Audio Speaker & Status LEDs', desc: 'Connect piezo synthesizer speaker to GPIO 20 and verify Red/Green status LEDs.' },
-      { step: 4, title: 'Connect LOF ORIX & Launch DJ Session', desc: 'Plug I2C & motor wires, power on LOF ORIX board, and place finger on sensor to drop the beat!' }
+      { step: 4, title: 'Connect LOF TITAN & Launch DJ Session', desc: 'Plug I2C & motor wires, power on LOF TITAN board, and place finger on sensor to drop the beat!' }
     ],
 
     // Challenges
@@ -2191,8 +2191,8 @@ if __name__ == '__main__':
       },
       {
         step: 3,
-        title: 'Mount LOF ORIX & OLED System',
-        desc: 'Secure the LOF ORIX, OLED display, and battery inside the body. Connect the encoder and display, then arrange the wiring neatly.'
+        title: 'Mount LOF TITAN & OLED System',
+        desc: 'Secure the LOF TITAN, OLED display, and battery inside the body. Connect the encoder and display, then arrange the wiring neatly.'
       },
       {
         step: 4,
@@ -2676,7 +2676,7 @@ if __name__ == '__main__':
     specs: [
       { label: 'SENSOR', value: 'DS18B20 Temperature Sensor' },
       { label: 'ACTUATOR', value: '12V Silicone Heater Pad' },
-      { label: 'MCU', value: 'ESP32-S3 ORIX' },
+      { label: 'MCU', value: 'ESP32-S3 TITAN' },
     ],
 
     assemblyTitle: 'Anti-Icing System Assembly & Integration',
@@ -2745,7 +2745,7 @@ if __name__ == '__main__':
       {
         step: 4,
         title: 'Integrate the Control Electronics',
-        desc: 'Connect the temperature sensor, OLED display, heater control system, and power supply to the LOF ORIX.'
+        desc: 'Connect the temperature sensor, OLED display, heater control system, and power supply to the LOF TITAN.'
       }
     ],
 
@@ -3348,7 +3348,7 @@ if __name__ == '__main__':
     specs: [
       { label: 'LOCOMOTION', value: '4-Wheel Rocker-Bogie' },
       { label: 'SCANNER', value: 'Ultrasonic Ranging' },
-      { label: 'MCU', value: 'ESP32-S3 ORIX' },
+      { label: 'MCU', value: 'ESP32-S3 TITAN' },
     ],
 
     safetyWarnings: {
@@ -3438,7 +3438,7 @@ if __name__ == '__main__':
       {
         step: 4,
         title: 'Build the Circuit',
-        desc: 'Mount the PCB – ORIX and ESP32-S3. Connect the motor driver, the MPU6050 and the HC-SR04 to their labeled headers, and the rocker switch between the battery and the power rail. Connect the battery last, after every other connection is seated.',
+        desc: 'Mount the PCB – TITAN and ESP32-S3. Connect the motor driver, the MPU6050 and the HC-SR04 to their labeled headers, and the rocker switch between the battery and the power rail. Connect the battery last, after every other connection is seated.',
       },
       {
         step: 5,
@@ -4229,7 +4229,7 @@ if __name__ == '__main__':
 
     specs: [
       { label: 'SENSORS', value: 'PIR Motion Sensor, Water Level Sensor' },
-      { label: 'MCU', value: 'ESP32-S3 ORIX' },
+      { label: 'MCU', value: 'ESP32-S3 TITAN' },
     ],
 
     // Safety Warnings
@@ -6006,7 +6006,7 @@ except Exception as e:
       'Develops multi-servo robotic arm control using the base, arm link, and gripper, enabling accurate rotation, lifting, lowering, gripping, movement, and object placement.',
 
     specs: [
-      { label: 'MCU', value: 'ESP32-S3 ORIX' },
+      { label: 'MCU', value: 'ESP32-S3 TITAN' },
     ],
 
     // Safety Warnings
@@ -6109,7 +6109,7 @@ except Exception as e:
 
     specs: [
       { label: 'SENSORS', value: 'QMC5883L Magnetometer, AMG8833 Thermal Sensor' },
-      { label: 'MCU', value: 'ESP32-S3 ORIX' },
+      { label: 'MCU', value: 'ESP32-S3 TITAN' },
     ],
 
     // Safety Warnings
@@ -6978,7 +6978,7 @@ if __name__ == '__main__':
 
     specs: [
       { label: 'SENSORS', value: 'AS7341 Spectral Colour Sensor' },
-      { label: 'MCU', value: 'ESP32-S3 ORIX' },
+      { label: 'MCU', value: 'ESP32-S3 TITAN' },
     ],
 
     // Safety Warnings
@@ -8854,7 +8854,7 @@ except Exception as e:
       'Students learn how a joystick module input is converted into a wireless Bluetooth command, which the rover receives and interprets to control the motors and move forward, backward, left, or right.',
 
     specs: [
-      { label: 'MCU', value: 'ESP32-S3 ORIX' },
+      { label: 'MCU', value: 'ESP32-S3 TITAN' },
     ],
 
     // Safety Warnings
@@ -10420,7 +10420,7 @@ while True:
 
     specs: [
       { label: 'SENSORS', value: 'VL53L0X TOF-BASED LIDAR Laser Distance Sensor' },
-      { label: 'MCU', value: 'ESP32-S3 ORIX' },
+      { label: 'MCU', value: 'ESP32-S3 TITAN' },
     ],
 
     // Safety Warnings
@@ -10957,7 +10957,7 @@ if __name__ == '__main__':
       'Introduces wireless signal transmission, signal-strength comparison, and feedback systems using an OLED, LEDs, and a buzzer to locate the strongest signal source, making it a suitable introductory project.',
 
     specs: [
-      { label: 'MCU', value: 'ESP32-S3 ORIX' },
+      { label: 'MCU', value: 'ESP32-S3 TITAN' },
     ],
 
     // Safety Warnings
@@ -13442,7 +13442,7 @@ while True:
 
     specs: [
       { label: 'SENSORS', value: 'MPU6050 Gyroscope Sensor, IR Sensor' },
-      { label: 'MCU', value: 'ESP32-S3 ORIX' },
+      { label: 'MCU', value: 'ESP32-S3 TITAN' },
     ],
 
     // Safety Warnings
@@ -15268,14 +15268,14 @@ main()
     specs: [
       { label: 'DETECTION', value: 'Ultrasonic Sensor' },
       { label: 'ORIENTATION', value: 'IMU Sensor' },
-      { label: 'MCU', value: 'LOF ORIX (ESP32-S3)' },
+      { label: 'MCU', value: 'LOF TITAN (ESP32-S3)' },
     ],
 
     safetyWarnings: {
       hardwareTitle: 'Hardware & Electrical Precautions',
       hardware: [
         'Switch off power before connecting or removing sensors.',
-        'Check all connections before powering the LOF ORIX.',
+        'Check all connections before powering the LOF TITAN.',
         'Use only the recommended power source and cables.',
         'Keep the electronics away from water and moisture.',
       ],
@@ -15323,8 +15323,8 @@ main()
       },
       {
         step: 3,
-        title: 'Install the LOF ORIX',
-        desc: 'Secure the LOF ORIX in position and connect both sensors to the controller.',
+        title: 'Install the LOF TITAN',
+        desc: 'Secure the LOF TITAN in position and connect both sensors to the controller.',
       },
       {
         step: 4,
@@ -15353,7 +15353,7 @@ main()
       },
       {
         q: 'Both sensors are connected, but no data is shown. What should I check?',
-        a: 'Check the LOF ORIX power, sensor connections, and program upload.',
+        a: 'Check the LOF TITAN power, sensor connections, and program upload.',
       },
     ],
 
@@ -18926,7 +18926,7 @@ if __name__ == "__main__":
 
     specs: [
       { label: 'SENSORS', value: 'MQ135 Gas Sensor, DHT22 Temperature Sensor' },
-      { label: 'MCU', value: 'ESP32-S3 ORIX' },
+      { label: 'MCU', value: 'ESP32-S3 TITAN' },
     ],
 
     safetyWarnings: {
@@ -21039,7 +21039,7 @@ while True:
     specs: [
       { label: 'ACTUATION', value: '6× Servo Motors' },
       { label: 'CONTROL', value: 'PCA9685 Servo Driver' },
-      { label: 'MCU', value: 'ESP32-S3 ORIX' },
+      { label: 'MCU', value: 'ESP32-S3 TITAN' },
     ],
 
     safetyWarnings: {
@@ -24598,7 +24598,7 @@ while True:
     specs: [
       { label: 'DETECTION', value: 'Soil Moisture Mapping' },
       { label: 'ENVIRONMENTAL SENSING', value: 'Capacitive Moisture Sensor + DS18B20' },
-      { label: 'MCU', value: 'ESP32-S3 ORIX' },
+      { label: 'MCU', value: 'ESP32-S3 TITAN' },
     ],
 
     safetyWarnings: {
@@ -24710,7 +24710,7 @@ while True:
       {
         step: 4,
         title: 'Configure Data Collection',
-        desc: 'Connect the sensors to the ESP32-S3 ORIX and prepare the firmware to read moisture and temperature values at regular intervals. If wheel encoders are available, configure them to estimate rover displacement and associate readings with sampling locations.',
+        desc: 'Connect the sensors to the ESP32-S3 TITAN and prepare the firmware to read moisture and temperature values at regular intervals. If wheel encoders are available, configure them to estimate rover displacement and associate readings with sampling locations.',
       },
       {
         step: 5,
@@ -28280,7 +28280,7 @@ while True:
     specs: [
       { label: 'MEASUREMENT', value: 'Mass & Density Analysis' },
       { label: 'SENSING', value: 'Load Cell + Water Displacement' },
-      { label: 'MCU', value: 'ESP32-S3 ORIX' },
+      { label: 'MCU', value: 'ESP32-S3 TITAN' },
     ],
 
     safetyWarnings: {
@@ -30994,7 +30994,7 @@ while True:
     specs: [
       { label: 'MEASUREMENT', value: 'Planetary Distance in AU' },
       { label: 'SENSING & CONTROL', value: 'ToF Sensor + Joystick-Controlled Rotation' },
-      { label: 'MCU', value: 'ESP32-S3 ORIX' },
+      { label: 'MCU', value: 'ESP32-S3 TITAN' },
     ],
 
     safetyWarnings: {
@@ -31132,7 +31132,7 @@ while True:
       {
         step: 7,
         title: 'Integrate the Electronics',
-        desc: 'Connect the ToF sensor, joystick, display, and rotation mechanism to the ESP32-S3 ORIX. Verify the pin assignments and power requirements.',
+        desc: 'Connect the ToF sensor, joystick, display, and rotation mechanism to the ESP32-S3 TITAN. Verify the pin assignments and power requirements.',
       },
       {
         step: 8,
