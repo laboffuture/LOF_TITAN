@@ -63,7 +63,7 @@ export function SerialMonitorModal({ isOpen, onClose, device }) {
           <div className="hidden sm:flex items-center bg-slate-50 border border-slate-200 rounded-full px-3.5 py-0.5 text-xs gap-2 shadow-xs">
             <span className="text-slate-500 font-medium text-[11px]">Device:</span>
             <span className={`font-bold text-xs uppercase ${device?.status === 'CONNECTED_IDLE' ? 'text-emerald-600' : 'text-amber-600'}`}>
-              {device?.deviceName || device?.status || 'ORIX ROVER'}
+              {device?.deviceName || device?.status || 'TITAN ROVER'}
             </span>
           </div>
 
@@ -165,7 +165,7 @@ export function SerialMonitorModal({ isOpen, onClose, device }) {
               {!device?.consoleOutput ? (
                 <div className="text-slate-500 italic flex items-center gap-2">
                   <Terminal size={14} />
-                  <span>Waiting for serial REPL data from LOF ORIX...</span>
+                  <span>Waiting for serial REPL data from LOF TITAN...</span>
                 </div>
               ) : (
                 <pre className="whitespace-pre-wrap break-all leading-relaxed font-mono">

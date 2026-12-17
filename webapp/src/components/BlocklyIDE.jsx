@@ -88,7 +88,7 @@ export function BlocklyIDE({ isOpen, onClose, device, onUploadCode, importProgra
 
   // Category Configuration matching the Lunar Light design
   const categories = [
-    { name: "LOF ORIX", icon: Cpu, color: "#38bdf8", bg: "#f0f9ff", customId: "titan" },
+    { name: "LOF TITAN", icon: Cpu, color: "#38bdf8", bg: "#f0f9ff", customId: "titan" },
     { name: "Sensors", icon: Sparkles, color: "#06b6d4", bg: "#ecfeff", customId: "sensors" },
     { name: "Motors", icon: Settings, color: "#a855f7", bg: "#faf5ff", customId: "motors" },
     { name: "IOT", icon: Wifi, color: "#0ea5e9", bg: "#f0f9ff", customId: "iot" },
@@ -645,7 +645,7 @@ export function BlocklyIDE({ isOpen, onClose, device, onUploadCode, importProgra
     e.target.value = '';
   };
 
-  const handleUploadToOrix = () => {
+  const handleUploadToTitan = () => {
     if (onUploadCode) {
       // Generate from the workspace first, so the board runs what is on the
       // canvas right now. pythonCode only refreshes when the Python drawer is
@@ -766,7 +766,7 @@ export function BlocklyIDE({ isOpen, onClose, device, onUploadCode, importProgra
             <button 
               onClick={() => device?.sendCommand ? device.sendCommand('RUN') : null}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500/20 border border-emerald-300 transition-all shadow-sm active:scale-95 shrink-0"
-              title="Execute active Python code on LOF ORIX"
+              title="Execute active Python code on LOF TITAN"
             >
               <Play size={13} className="fill-current text-emerald-500" />
               <span>Run</span>
@@ -786,7 +786,7 @@ export function BlocklyIDE({ isOpen, onClose, device, onUploadCode, importProgra
             <button 
               onClick={() => device?.sendCommand ? device.sendCommand('RESET') : null}
               className="flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 border border-slate-200 transition-all active:scale-95 shrink-0"
-              title="Soft Reset ORIX"
+              title="Soft Reset TITAN"
             >
               <RotateCcw size={12} />
               <span className="hidden xl:inline">Reset</span>
@@ -820,7 +820,7 @@ export function BlocklyIDE({ isOpen, onClose, device, onUploadCode, importProgra
               <span className="hidden xl:inline">Python</span>
             </button>
 
-            {/* Simulate on a virtual ORIX. Generates from the workspace first so
+            {/* Simulate on a virtual TITAN. Generates from the workspace first so
                 the simulator runs what is on the canvas right now, not whatever
                 was last pushed to the Python drawer. */}
             <button
@@ -831,20 +831,20 @@ export function BlocklyIDE({ isOpen, onClose, device, onUploadCode, importProgra
                 setShowSimulator(true);
               }}
               className="lof-primary flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold text-white shadow-md hover:shadow-[0_0_15px_rgba(16,185,129,0.4)] transition-all active:scale-95 shrink-0 cursor-pointer"
-              title="Open the interactive LOF ORIX visual simulator"
+              title="Open the interactive LOF TITAN visual simulator"
             >
               <Play size={13} fill="currentColor" />
               <span>Simulate</span>
             </button>
 
-            {/* Run on ORIX Button */}
+            {/* Run on TITAN Button */}
             <button 
-              onClick={handleUploadToOrix}
+              onClick={handleUploadToTitan}
               className="lof-primary flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold text-white shadow-md hover:shadow-lg transition-all active:scale-95 shrink-0"
-              title="Deploy and Upload MicroPython code directly to LOF ORIX"
+              title="Deploy and Upload MicroPython code directly to LOF TITAN"
             >
               <Upload size={13} />
-              <span>Run on ORIX</span>
+              <span>Run on TITAN</span>
             </button>
 
             {/* Close Button (Visible only on Desktop in toolbar) */}
@@ -872,7 +872,7 @@ export function BlocklyIDE({ isOpen, onClose, device, onUploadCode, importProgra
                 // Only the brand label follows the theme. Every other
                 // category keeps its own colour, which reads the same in
                 // both themes.
-                const isBrand = cat.name === 'LOF ORIX';
+                const isBrand = cat.name === 'LOF TITAN';
                 return (
                   <button
                     key={cat.name}
@@ -960,7 +960,7 @@ export function BlocklyIDE({ isOpen, onClose, device, onUploadCode, importProgra
                 <div className="px-4 py-2 bg-[#111A2D] border-b border-slate-800 flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <Terminal size={15} className="text-emerald-400" />
-                    <span className="text-xs font-bold text-slate-200">ORIX Serial REPL Monitor</span>
+                    <span className="text-xs font-bold text-slate-200">TITAN Serial REPL Monitor</span>
                     <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase ${
                       device?.status === 'CONNECTED_IDLE' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-300'
                     }`}>
@@ -1001,7 +1001,7 @@ export function BlocklyIDE({ isOpen, onClose, device, onUploadCode, importProgra
                 {/* Serial Console Stream Output */}
                 <div className="flex-1 p-3 overflow-y-auto font-mono text-xs text-emerald-400 selection:bg-emerald-500/30" ref={consoleBottomRef}>
                   {!device?.consoleOutput || device.consoleOutput.length === 0 ? (
-                    <div className="text-slate-500 italic">Waiting for REPL serial output from LOF ORIX...</div>
+                    <div className="text-slate-500 italic">Waiting for REPL serial output from LOF TITAN...</div>
                   ) : (
                     <pre className="whitespace-pre-wrap break-all leading-relaxed">{device.consoleOutput}</pre>
                   )}
@@ -1013,7 +1013,7 @@ export function BlocklyIDE({ isOpen, onClose, device, onUploadCode, importProgra
                     type="text"
                     value={serialInput}
                     onChange={(e) => setSerialInput(e.target.value)}
-                    placeholder="Send command to ORIX REPL..."
+                    placeholder="Send command to TITAN REPL..."
                     className="flex-1 bg-[#0A1120] text-slate-100 text-xs px-3 py-1.5 rounded-lg border border-slate-700/60 focus:outline-none focus:border-emerald-500 font-mono"
                   />
                   <button
@@ -1058,17 +1058,17 @@ export function BlocklyIDE({ isOpen, onClose, device, onUploadCode, importProgra
 
               <div className="flex-1 p-4 overflow-auto font-mono text-xs leading-relaxed text-sky-200 bg-[#0A1120]">
                 <pre className="whitespace-pre-wrap selection:bg-sky-500/30">
-                  {pythonCode || "# Add blocks connected to ORIX Start to generate MicroPython code"}
+                  {pythonCode || "# Add blocks connected to TITAN Start to generate MicroPython code"}
                 </pre>
               </div>
 
               <div className="p-3 border-t border-slate-800 bg-slate-900/90 flex gap-2">
                 <button
-                  onClick={handleUploadToOrix}
+                  onClick={handleUploadToTitan}
                   className="lof-primary border flex-1 py-2 rounded-lg text-white text-xs font-bold transition-all flex items-center justify-center gap-2 active:scale-95"
                 >
                   <Upload size={14} />
-                  <span>Run on ORIX</span>
+                  <span>Run on TITAN</span>
                 </button>
               </div>
             </div>

@@ -186,7 +186,7 @@ export function ProjectStoreDetailModal({
   const challengesTitle = project.challengesTitle || 'Robotics Mission Challenges';
   const outroCopy =
     project.outroCopy ||
-    `Connect your LOF ORIX board via Web Bluetooth, upload the firmware, or customise ${kitLabel} in Block Code Studio!`;
+    `Connect your LOF TITAN board via Web Bluetooth, upload the firmware, or customise ${kitLabel} in Block Code Studio!`;
 
   const specs =
     project.specs?.length
@@ -200,7 +200,7 @@ export function ProjectStoreDetailModal({
             label: 'HARDWARE',
             value: `${project.requirements[1].qty || ''} ${project.requirements[1].name || ''}`.trim(),
           },
-          { label: 'MCU', value: 'ESP32-S3 ORIX' },
+          { label: 'MCU', value: 'ESP32-S3 TITAN' },
         ].filter(Boolean);
 
   const currentNavIndex = Math.max(0, navLinks.findIndex(n => n.id === activeNav));
@@ -308,7 +308,7 @@ export function ProjectStoreDetailModal({
             <button
               onClick={() => onUploadCode?.(primaryCode)}
               className="lof-primary inline-flex items-center gap-[7px] h-[38px] px-3 sm:px-3.5 rounded-lg border font-semibold text-[12.5px] whitespace-nowrap cursor-pointer"
-              title="Upload & Run on LOF ORIX"
+              title="Upload & Run on LOF TITAN"
             >
               <Upload size={18} strokeWidth={1.8} />
               <span>Upload & Run</span>
@@ -708,7 +708,7 @@ export function ProjectStoreDetailModal({
                     className="lof-primary px-5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white flex items-center gap-2 shadow-sm active:scale-95 cursor-pointer"
                   >
                     <Upload size={15} />
-                    <span>Upload & Run on ORIX</span>
+                    <span>Upload & Run on TITAN</span>
                   </button>
                 </div>
               )}
@@ -896,7 +896,7 @@ export function ProjectStoreDetailModal({
           if (isDcMotor) {
             const isFwd = motorDirection === 'FORWARD';
             const duty = Math.round(motorSpeed * 10.23);
-            return `# ================= LOF ORIX MOTOR KINEMATICS TEST =================
+            return `# ================= LOF TITAN MOTOR KINEMATICS TEST =================
 import time
 from machine import Pin, PWM
 from supervisor.led_buzzer import hw
@@ -910,7 +910,7 @@ def _get_pwm(pin, freq=1000):
         except Exception: pass
     return _pwm_pool[pin]
 
-print("--- LOF ORIX MOTOR CALIBRATION TEST ---")
+print("--- LOF TITAN MOTOR CALIBRATION TEST ---")
 print("Testing Direction: ${motorDirection} at Speed: ${motorSpeed}% for ${motorDuration}s")
 hw.play_startup_tone()
 
@@ -931,7 +931,7 @@ print("Calibration Complete! Motors Stopped.")
 hw.play_stop_tone()
 `;
           } else if (isUvSensor) {
-            return `# ================= LOF ORIX UV SENSOR TEST =================
+            return `# ================= LOF TITAN UV SENSOR TEST =================
 import time
 from machine import Pin, ADC
 from supervisor.led_buzzer import hw
@@ -941,7 +941,7 @@ uv_left   = ADC(Pin(2), atten=ADC.ATTN_11DB)
 uv_center = ADC(Pin(1), atten=ADC.ATTN_11DB)
 uv_right  = ADC(Pin(3), atten=ADC.ATTN_11DB)
 
-print("--- LOF ORIX UV SENSOR TELEMETRY ---")
+print("--- LOF TITAN UV SENSOR TELEMETRY ---")
 print("Shine UV light on sensor to observe live ADC values (0..4095)!")
 hw.play_startup_tone()
 
@@ -1059,7 +1059,7 @@ while True:
                       marker in a shrink-0 column, so continuations hang correctly. */}
                   <div className="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal space-y-1.5">
                     {(activeExperimentModal.experiment?.instruction ||
-                      `Build a program for the ${activeExperimentModal.shortName || activeExperimentModal.name} using the blocks, then upload it to your ORIX and watch the Serial Monitor. Drag blocks from the toolbox on the left - the Python tab shows exactly what will run.`)
+                      `Build a program for the ${activeExperimentModal.shortName || activeExperimentModal.name} using the blocks, then upload it to your TITAN and watch the Serial Monitor. Drag blocks from the toolbox on the left - the Python tab shows exactly what will run.`)
                       .split('\n')
                       .map((line) => line.trim())
                       .filter(Boolean)
@@ -1186,7 +1186,7 @@ while True:
                     className="lof-primary border px-5 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-white hover:shadow-emerald-500/20 transition-all flex items-center gap-2 active:scale-95 cursor-pointer"
                   >
                     <Upload size={15} />
-                    <span>Upload & Run on ORIX</span>
+                    <span>Upload & Run on TITAN</span>
                   </button>
                 </div>
               </div>
